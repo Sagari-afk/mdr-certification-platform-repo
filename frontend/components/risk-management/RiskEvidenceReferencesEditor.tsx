@@ -22,15 +22,15 @@ export default function RiskEvidenceReferencesEditor({
   onChange,
 }: Props) {
   return (
-    <fieldset className="risk-evidence-editor">
+    <fieldset className="risk-evidence-editor p-3.5 m-0 col-span-full min-w-0 border border-line-soft rounded-lg">
       <legend>{label}</legend>
       <p>
         Add HTTP or HTTPS links to supporting records. These links will appear
         in the generated report.
       </p>
       {references.map((reference, index) => (
-        <div className="risk-evidence-row" key={reference.id}>
-          <div className="risk-form-field">
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] [align-items:end] gap-3 mb-3 max-[650px]:grid-cols-1" key={reference.id}>
+          <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
             <label htmlFor={`${idPrefix}-evidence-${reference.id}-label`}>
               Evidence title / reference
             </label>
@@ -50,7 +50,7 @@ export default function RiskEvidenceReferencesEditor({
               placeholder="Validation report, clinical study, test record..."
             />
           </div>
-          <div className="risk-form-field">
+          <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
             <label htmlFor={`${idPrefix}-evidence-${reference.id}-url`}>
               Evidence URL
             </label>
@@ -71,7 +71,7 @@ export default function RiskEvidenceReferencesEditor({
             />
           </div>
           <button
-            className="risk-delete-button risk-evidence-remove"
+            className="px-2 py-[5px] border border-[#f1c8c8] rounded bg-[#fffafa] text-[#9f3030] text-xs hover:bg-[#fff0f0] min-h-9.5"
             type="button"
             onClick={() =>
               onChange(references.filter((item) => item.id !== reference.id))
@@ -83,7 +83,7 @@ export default function RiskEvidenceReferencesEditor({
         </div>
       ))}
       <button
-        className="secondary-button risk-evidence-add"
+        className="secondary-button mt-0.5"
         type="button"
         onClick={() =>
           onChange([

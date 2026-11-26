@@ -93,8 +93,8 @@ export default function RiskManagementPlanForm({
   onStatusChange,
 }: Props) {
   return (
-    <section className="workflow-panel risk-module-panel">
-      <div className="panel-header">
+    <section className="border border-line rounded-card bg-surface shadow-card overflow-hidden mb-4.5 overflow-hidden">
+      <div className="panel-header p-5 flex items-start justify-between [border-bottom:1px_solid_var(--color-line-soft)]">
         <div>
           <h2>Risk Management Plan</h2>
           <p>
@@ -103,13 +103,13 @@ export default function RiskManagementPlanForm({
           </p>
         </div>
         <span
-          className={`status-badge ${status === "approved" ? "completed" : status === "in-review" ? "progress" : "pending"}`}
+          className={`status-badge px-[7px] py-[5px] min-w-18.5 rounded text-center text-xs font-bold ${status === "approved" ? "completed" : status === "in-review" ? "progress" : "pending"} `}
         >
           {status === "in-review" ? "In review" : status}
         </span>
       </div>
 
-      <div className="risk-plan-linked-context">
+      <div className="risk-plan-linked-context px-[15px] py-3.5 mx-5 my-0 border border-[#d5e5ee] rounded-[7px] bg-[#f3f9fc]">
         <strong>Linked device context</strong>
         <dl>
           <div>
@@ -141,9 +141,9 @@ export default function RiskManagementPlanForm({
         </dl>
       </div>
 
-      <div className="risk-form-grid">
+      <div className="risk-form-grid p-5 grid grid-cols-2 gap-4.5 max-[650px]:grid-cols-1 max-[900px]:grid-cols-1">
         {fields.map((field) => (
-          <div className="risk-form-field" key={field.key}>
+          <div className="risk-form-field flex flex-col gap-[7px] min-w-0" key={field.key}>
             <label htmlFor={`risk-plan-${field.key}`}>{field.label}</label>
             <textarea
               id={`risk-plan-${field.key}`}
@@ -157,7 +157,7 @@ export default function RiskManagementPlanForm({
           </div>
         ))}
 
-        <div className="risk-form-field">
+        <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
           <label htmlFor="risk-plan-version">Plan version</label>
           <input
             id="risk-plan-version"
@@ -169,7 +169,7 @@ export default function RiskManagementPlanForm({
           <small>Use the versioning convention defined by your quality system.</small>
         </div>
 
-        <div className="risk-form-field">
+        <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
           <label htmlFor="risk-plan-approval-date">Approval date</label>
           <input
             id="risk-plan-approval-date"
@@ -185,7 +185,7 @@ export default function RiskManagementPlanForm({
           </small>
         </div>
 
-        <div className="risk-form-field">
+        <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
           <label htmlFor="risk-plan-status">Document review status</label>
           <select
             id="risk-plan-status"

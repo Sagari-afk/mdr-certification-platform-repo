@@ -1,7 +1,10 @@
 "use client";
 
+import MainContent from "@/components/MainContent";
+import PageHeader from "@/components/PageHeader";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Sidebar from "@/components/Sidebar";
 
 import {
   getProjects,
@@ -59,94 +62,13 @@ export default function ProjectPage() {
   };
 
   return (
-    <div className="app-shell">
-      <aside className="sidebar">
-        <div className="brand">
-          <div className="brand-icon">MDR</div>
+    <div className="app-shell w-full min-w-0 min-h-dvh">
+      <Sidebar active="projects" />
 
+      <MainContent>
+        <PageHeader>
           <div>
-            <div className="brand-name">MDR Navigator</div>
-
-            <div className="brand-subtitle">Certification Platform</div>
-          </div>
-        </div>
-
-        <nav className="navigation">
-          <button className="nav-item" onClick={() => router.push("/")}>
-            <span>▦</span>
-            Dashboard
-          </button>
-
-          <button
-            className="nav-item active"
-            onClick={() => router.push("/project")}
-          >
-            <span>＋</span>
-            Projects
-          </button>
-
-          <button
-            className="nav-item"
-            onClick={() => router.push("/qualification")}
-          >
-            <span>✓</span>
-            MDR Workflow
-          </button>
-
-          <button
-            className="nav-item"
-            onClick={() => router.push("/documents")}
-          >
-            <span>▤</span>
-            Documents
-          </button>
-
-          <button
-            className="nav-item"
-            onClick={() => router.push("/regulatory-sources")}
-          >
-            <span>⚖</span>
-            Regulatory Sources
-          </button>
-
-          <button
-            className="nav-item"
-            onClick={() => router.push("/compliance-log")}
-          >
-            <span>◉</span>
-            Compliance Log
-          </button>
-        </nav>
-
-        <div className="sidebar-bottom">
-          <div className="assistant-card">
-            <div className="assistant-title">MDR AI Assistant</div>
-
-            <p>
-              Regulatory guidance and compliance assistance for your project.
-            </p>
-
-            <button onClick={() => router.push("/assistant")}>
-              Open Assistant
-            </button>
-          </div>
-
-          <div className="profile">
-            <div className="avatar">U</div>
-
-            <div>
-              <strong>User</strong>
-
-              <span>Project Manager</span>
-            </div>
-          </div>
-        </div>
-      </aside>
-
-      <main className="main-content">
-        <header className="topbar">
-          <div>
-            <div className="breadcrumb">Projects</div>
+            <div className="mb-[7px] text-subtle text-[0.8125rem] font-medium">Projects</div>
 
             <h1>Projects</h1>
           </div>
@@ -154,11 +76,11 @@ export default function ProjectPage() {
           <button className="primary-button" onClick={openNewProject}>
             + New Project
           </button>
-        </header>
+        </PageHeader>
 
-        <div className="page-container">
-          <div className="page-header">
-            <span className="step-label">PROJECT MANAGEMENT</span>
+        <div className="page-container px-0 m-0 w-full min-w-0 pt-0 pb-6">
+          <div className="page-header mb-4">
+            <span className="inline-block mb-2 text-primary text-xs font-extrabold tracking-widest">PROJECT MANAGEMENT</span>
 
             <h2>Your MDR certification projects</h2>
 
@@ -168,11 +90,11 @@ export default function ProjectPage() {
             </p>
           </div>
 
-          <section className="project-grid">
+          <section className="project-grid grid grid-cols-[repeat(auto-fill,minmax(min(100%,20rem),1fr))] items-stretch gap-4.5">
             {projects.map((p) => (
-              <div key={p.id} className="project-card-wrapper">
+              <div key={p.id} className="relative">
                 <div
-                  className="project-card"
+                  className="project-card p-5 flex flex-col items-start gap-3 min-h-56 border border-line rounded-card bg-surface shadow-card text-left h-full cursor-pointer wrap-anywhere"
                   role="button"
                   tabIndex={0}
                   onClick={() => {
@@ -181,25 +103,25 @@ export default function ProjectPage() {
                     setTimeout(() => router.push("/"), 600);
                   }}
                 >
-                  <div className="project-card-top">
-                    <div className="project-icon">MDR</div>
+                  <div className="w-full flex items-center justify-between flex-wrap gap-3">
+                    <div className="w-12 h-12 flex items-center justify-center rounded-[9px] bg-primary text-white font-extrabold shrink-0">MDR</div>
 
-                    <span className="project-status">Active</span>
+                    <span className="px-2 py-1.5 text-sm text-muted bg-surface-soft rounded-md">Active</span>
                   </div>
 
                   <h3>{p.name}</h3>
 
                   <p>{p.manufacturer || "Manufacturer not specified"}</p>
 
-                  <div className="project-card-footer">
+                  <div className="project-card-footer mt-auto w-full flex items-center justify-between text-muted text-sm flex-wrap gap-3">
                     <span>MDR certification</span>
 
                     <div
-                      style={{ display: "flex", gap: 8, alignItems: "center" }}
+                      className="flex flex-wrap items-center gap-2"
                     >
                       <strong>Open project →</strong>
                       <button
-                        className="project-delete-button"
+                        className="p-1.5 border-0 bg-transparent cursor-pointer text-base rounded-md hover:bg-[rgba(231,75,60,0.08)]"
                         onClick={(e) => {
                           e.stopPropagation();
                           if (!confirm("Naozaj vymazať projekt?")) return;
@@ -218,8 +140,8 @@ export default function ProjectPage() {
               </div>
             ))}
 
-            <button className="new-project-card" onClick={openNewProject}>
-              <div className="new-project-icon">+</div>
+            <button className="p-5 flex flex-col items-center gap-3 min-h-56 border border-line rounded-card bg-surface shadow-card text-center justify-center wrap-anywhere" onClick={openNewProject}>
+              <div className="w-12 h-12 flex items-center justify-center rounded-[9px] bg-[#eef6fb] text-primary text-[1.375rem] font-bold">+</div>
 
               <h3>Create new project</h3>
 
@@ -228,24 +150,24 @@ export default function ProjectPage() {
           </section>
 
           {showForm && (
-            <div className="modal-overlay">
-              <div className="modal-card">
-                <div className="modal-header">
+            <div className="p-4 fixed inset-0 flex items-center justify-center bg-[rgba(2,6,23,0.45)] z-60">
+              <div className="p-4.5 w-[min(42.5rem,100%)] max-h-[calc(100dvh-2rem)] overflow-y-auto bg-surface rounded-card shadow-panel">
+                <div className="flex items-center justify-between mb-3">
                   <div>
-                    <span className="step-label">NEW PROJECT</span>
+                    <span className="inline-block mb-2 text-primary text-xs font-extrabold tracking-widest">NEW PROJECT</span>
 
                     <h2>Create MDR project</h2>
                   </div>
 
                   <button
-                    className="modal-close"
+                    className="px-2 py-1.5 border-0 bg-transparent text-[1.375rem] leading-none cursor-pointer"
                     onClick={() => setShowForm(false)}
                   >
                     ×
                   </button>
                 </div>
 
-                <div className="form-field">
+                <div className="form-field mb-3">
                   <label>
                     Project / device name
                     <span>*</span>
@@ -258,7 +180,7 @@ export default function ProjectPage() {
                   />
                 </div>
 
-                <div className="form-field">
+                <div className="form-field mb-3">
                   <label>Manufacturer</label>
 
                   <input
@@ -268,7 +190,7 @@ export default function ProjectPage() {
                   />
                 </div>
 
-                <div className="modal-actions">
+                <div className="modal-actions flex justify-end gap-2.5 mt-2 flex-wrap items-center max-[650px]:w-full max-[650px]:items-stretch">
                   <button
                     className="secondary-button"
                     onClick={() => setShowForm(false)}
@@ -288,12 +210,12 @@ export default function ProjectPage() {
             </div>
           )}
           {toast && (
-            <div className="toast" role="status">
+            <div className="px-3.5 py-2.5 fixed right-5 bottom-6 bg-surface border border-line rounded-lg [box-shadow:0_6px_18px_rgba(2,6,23,0.12)] text-ink text-[0.9375rem] z-120 max-[650px]:left-4 max-[650px]:right-4 max-[650px]:bottom-4 max-[650px]:max-w-[calc(100%-2rem)]" role="status">
               {toast}
             </div>
           )}
         </div>
-      </main>
+      </MainContent>
     </div>
   );
 }

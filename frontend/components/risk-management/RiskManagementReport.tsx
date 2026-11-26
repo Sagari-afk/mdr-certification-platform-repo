@@ -78,7 +78,7 @@ function EvidenceReferences({
   if (!references?.length) return <p>Not recorded</p>;
 
   return (
-    <ul className="risk-report-evidence">
+    <ul className="risk-report-evidence m-0 pl-4.5">
       {references.map((reference) => {
         const safeUrl = getSafeSourceUrl(reference.url);
         return (
@@ -109,10 +109,10 @@ export default function RiskManagementReport({ project }: Props) {
   ];
 
   return (
-    <article className="risk-report-print">
-      <header className="risk-report-header">
+    <article className="risk-report-print p-5 mx-auto my-0 max-w-[1080px] bg-white text-ink max-[650px]:p-[5px]">
+      <header className="risk-report-header flex items-start justify-between gap-5 pb-4.5 [border-bottom:2px_solid_#1769aa] max-[650px]:flex-col">
         <div>
-          <span className="step-label">MDR NAVIGATOR · PROJECT DATA</span>
+          <span className="inline-block mb-2 text-primary text-xs font-extrabold tracking-widest">MDR NAVIGATOR · PROJECT DATA</span>
           <h1>Risk Management Report</h1>
           <p>
             Project: <strong>{project?.name || "Unspecified project"}</strong>
@@ -128,16 +128,16 @@ export default function RiskManagementReport({ project }: Props) {
         </button>
       </header>
 
-      <div className="risk-report-warning">
+      <div className="risk-report-warning px-3 py-2.5 mx-0 my-[15px] border border-[#e8c98c] rounded-md bg-[#fff9ec]">
         This report records project information and manufacturer-entered
         assessments. It does not determine conformity, replace the
         manufacturer&apos;s quality management system, or provide an electronic
         approval or signature.
       </div>
 
-      <section className="risk-report-section">
+      <section className="risk-report-section mt-5 [page-break-inside:avoid]">
         <h2>Linked device context</h2>
-        <dl className="risk-report-context">
+        <dl className="risk-report-context m-0 grid grid-cols-2 gap-[10px_18px] max-[650px]:grid-cols-1">
           <div>
             <dt>Device</dt>
             <dd>{project?.intendedPurpose?.deviceName || project?.name || "Not specified"}</dd>
@@ -182,13 +182,13 @@ export default function RiskManagementReport({ project }: Props) {
         </dl>
       </section>
 
-      <section className="risk-report-section">
+      <section className="risk-report-section mt-5 [page-break-inside:avoid]">
         <h2>Risk Management Plan</h2>
         <p>
           Document status: <strong>{stage?.planStatus ?? "draft"}</strong>
           {plan?.version ? ` · Version ${plan.version}` : ""}
         </p>
-        <dl className="risk-report-fields">
+        <dl className="risk-report-fields m-0 grid grid-cols-2 gap-[10px_18px] max-[650px]:grid-cols-1">
           <div><dt>Medical device identification</dt><dd>{plan?.deviceIdentification || "Not recorded"}</dd></div>
           <div><dt>Risk management scope and boundaries</dt><dd>{plan?.scope || "Not recorded"}</dd></div>
           <div><dt>Lifecycle stages</dt><dd>{plan?.lifecycleStages || "Not recorded"}</dd></div>
@@ -205,14 +205,14 @@ export default function RiskManagementReport({ project }: Props) {
         </dl>
       </section>
 
-      <section className="risk-report-section">
+      <section className="risk-report-section mt-5 [page-break-inside:avoid]">
         <h2>Risk identification prompts</h2>
         <p>
           These are screening considerations, particularly for software and AI
           devices. A prompt is not a confirmed hazard unless the manufacturer
           has assessed it for this device and recorded a specific risk scenario.
         </p>
-        <dl className="risk-report-fields">
+        <dl className="risk-report-fields m-0 grid grid-cols-2 gap-[10px_18px] max-[650px]:grid-cols-1">
           {RISK_IDENTIFICATION_PROMPTS.map((prompt) => {
             const assessment = stage?.riskIdentification?.[prompt.id];
             const decision =
@@ -234,7 +234,7 @@ export default function RiskManagementReport({ project }: Props) {
         </dl>
       </section>
 
-      <section className="risk-report-section">
+      <section className="risk-report-section mt-5 [page-break-inside:avoid]">
         <h2>Risk Register</h2>
         <p>
           Document status:{" "}
@@ -251,12 +251,12 @@ export default function RiskManagementReport({ project }: Props) {
         </p>
         {risks.length ? (
           risks.map((risk, index) => (
-            <section className="risk-report-risk" key={risk.id}>
+            <section className="risk-report-risk p-3 mt-3.5 border border-line rounded-md [page-break-inside:avoid]" key={risk.id}>
               <h3>
                 R-{String(index + 1).padStart(3, "0")} ·{" "}
                 {risk.hazard || "Hazard not specified"}
               </h3>
-              <dl className="risk-report-fields">
+              <dl className="risk-report-fields m-0 grid grid-cols-2 gap-[10px_18px] max-[650px]:grid-cols-1">
                 {risk.sourcePromptId && (
                   <div>
                     <dt>Risk identification prompt</dt>
@@ -306,14 +306,14 @@ export default function RiskManagementReport({ project }: Props) {
         )}
       </section>
 
-      <section className="risk-report-section">
+      <section className="risk-report-section mt-5 [page-break-inside:avoid]">
         <h2>Approval summary</h2>
         <p>
           Approval entries are manually recorded project data, not electronic
           signatures or a substitute for controlled approval in the
           manufacturer&apos;s quality management system.
         </p>
-        <dl className="risk-report-fields">
+        <dl className="risk-report-fields m-0 grid grid-cols-2 gap-[10px_18px] max-[650px]:grid-cols-1">
           <div>
             <dt>Risk Management Plan</dt>
             <dd>
@@ -340,7 +340,7 @@ export default function RiskManagementReport({ project }: Props) {
         </dl>
       </section>
 
-      <section className="risk-report-section">
+      <section className="risk-report-section mt-5 [page-break-inside:avoid]">
         <h2>Benefit-Risk Analysis</h2>
         <p>
           Overall manufacturer conclusion:{" "}
@@ -354,7 +354,7 @@ export default function RiskManagementReport({ project }: Props) {
           This section records the manufacturer&apos;s analysis. The application
           does not calculate a numeric ratio or determine acceptability.
         </p>
-        <dl className="risk-report-fields">
+        <dl className="risk-report-fields m-0 grid grid-cols-2 gap-[10px_18px] max-[650px]:grid-cols-1">
           <div>
             <dt>Identified clinical benefits</dt>
             <dd>{stage?.benefitRiskAnalysis?.clinicalBenefits || "Not recorded"}</dd>
@@ -412,7 +412,7 @@ export default function RiskManagementReport({ project }: Props) {
         )}
       </section>
 
-      <section className="risk-report-section">
+      <section className="risk-report-section mt-5 [page-break-inside:avoid]">
         <h2>Information requiring attention</h2>
         {readiness.canComplete ? (
           <p>
@@ -440,7 +440,7 @@ export default function RiskManagementReport({ project }: Props) {
         )}
       </section>
 
-      <section className="risk-report-section risk-report-references">
+      <section className="risk-report-section mt-5 [page-break-inside:avoid] risk-report-references">
         <h2>Regulatory sources and manufacturer applicability decisions</h2>
         <p>
           These are candidate sources, not a declaration that every source is
@@ -458,9 +458,9 @@ export default function RiskManagementReport({ project }: Props) {
                 : "Needs assessment";
 
           return (
-            <section className="risk-report-risk" key={source.id}>
+            <section className="risk-report-risk p-3 mt-3.5 border border-line rounded-md [page-break-inside:avoid]" key={source.id}>
               <h3>{source.reference} · {source.title}</h3>
-              <dl className="risk-report-fields">
+              <dl className="risk-report-fields m-0 grid grid-cols-2 gap-[10px_18px] max-[650px]:grid-cols-1">
                 <div><dt>Edition / revision</dt><dd>{source.edition}</dd></div>
                 <div><dt>Validity / current status</dt><dd>{source.validity}</dd></div>
                 <div><dt>Applicability decision</dt><dd>{decision}</dd></div>

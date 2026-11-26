@@ -151,7 +151,7 @@ function riskAssessmentInput(
   placeholder: string,
 ) {
   return (
-    <div className="risk-form-field">
+    <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
       <label htmlFor={id}>{label}</label>
       <input
         id={id}
@@ -211,8 +211,8 @@ export default function RiskRegister({
     status === "approved" ? "completed" : status === "in-review" ? "progress" : "pending";
 
   return (
-    <section className="workflow-panel risk-module-panel">
-      <div className="panel-header">
+    <section className="border border-line rounded-card bg-surface shadow-card overflow-hidden mb-4.5 overflow-hidden">
+      <div className="panel-header p-5 flex items-start justify-between [border-bottom:1px_solid_var(--color-line-soft)]">
         <div>
           <h2>Risk Register</h2>
           <p>
@@ -220,20 +220,20 @@ export default function RiskRegister({
             assessment.
           </p>
         </div>
-        <span className={`status-badge ${artifactClass}`}>
+        <span className={`status-badge px-[7px] py-[5px] min-w-18.5 rounded text-center text-xs font-bold ${artifactClass} `}>
           {status === "in-review" ? "In review" : status}
         </span>
       </div>
 
-      <div className="risk-register-toolbar">
-        <div className="risk-review-notice">
+      <div className="px-5 py-4 flex items-center justify-between gap-2.5 [border-bottom:1px_solid_var(--color-line-soft)] bg-surface-soft flex-wrap max-[650px]:items-stretch max-[650px]:flex-col">
+        <div className="max-w-[650px] text-[#475569] text-[0.8125rem] leading-normal">
           The manufacturer defines the estimation method, scales and
           acceptability criteria in the plan. This application does not impose
           a universal rating matrix, calculate a risk score or determine
           acceptability. Record the basis, assumptions and comparison with the
           manufacturer&apos;s criteria.
         </div>
-        <div className="risk-register-actions">
+        <div className="risk-register-actions grid grid-cols-[minmax(135px,1fr)_auto] items-center gap-[8px_10px] min-w-[260px] max-[650px]:w-full max-[650px]:min-w-0">
           <label htmlFor="risk-register-status">Document status</label>
           <select
             id="risk-register-status"
@@ -257,8 +257,8 @@ export default function RiskRegister({
         </div>
       </div>
 
-      <div className="risk-form-grid risk-register-approval">
-        <div className="risk-form-field">
+      <div className="risk-form-grid p-5 grid grid-cols-2 gap-4.5 max-[650px]:grid-cols-1 max-[900px]:grid-cols-1">
+        <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
           <label htmlFor="risk-register-approver">
             Risk Register approver / responsible person
           </label>
@@ -272,7 +272,7 @@ export default function RiskRegister({
             placeholder="Name and role"
           />
         </div>
-        <div className="risk-form-field">
+        <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
           <label htmlFor="risk-register-approval-date">Approval date</label>
           <input
             id="risk-register-approval-date"
@@ -286,10 +286,10 @@ export default function RiskRegister({
       </div>
 
       <section
-        className="risk-identification-panel"
+        className="px-5 py-4.5 [border-bottom:1px_solid_var(--color-line-soft)] bg-[#fbfdff]"
         aria-labelledby="risk-identification-title"
       >
-        <div className="risk-identification-heading">
+        <div className="risk-identification-heading flex items-start justify-between gap-4.5 mb-3 max-[650px]:items-stretch max-[650px]:flex-col">
           <div>
             <h3 id="risk-identification-title">Risk identification prompts</h3>
             <p>
@@ -298,7 +298,7 @@ export default function RiskRegister({
               confirmed hazards or automatically created risks.
             </p>
           </div>
-          <span className="risk-identification-count">
+          <span className="text-muted text-xs leading-[1.45] flex-[0_0_auto] pt-0.5 font-bold">
             {RISK_IDENTIFICATION_PROMPTS.filter((prompt) => {
               const decision =
                 riskIdentification[prompt.id]?.decision ?? "not-assessed";
@@ -310,7 +310,7 @@ export default function RiskRegister({
             / {RISK_IDENTIFICATION_PROMPTS.length} reviewed
           </span>
         </div>
-        <div className="risk-identification-list">
+        <div>
           {RISK_IDENTIFICATION_PROMPTS.map((prompt, index) => {
             const assessment = riskIdentification[prompt.id] ?? {
               decision: "not-assessed" as const,
@@ -324,22 +324,22 @@ export default function RiskRegister({
                   : "Not assessed";
 
             return (
-              <details className="risk-identification-item" key={prompt.id}>
+              <details className="risk-identification-item mt-[7px] border border-line rounded-[7px] bg-white" key={prompt.id}>
                 <summary>
-                  <span className="risk-identification-number">
+                  <span className="text-primary text-xs font-extrabold">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="risk-identification-title">{prompt.title}</span>
+                  <span className="text-ink text-[0.8125rem] font-bold">{prompt.title}</span>
                   <span
-                    className={`status-badge ${assessment.decision === "not-assessed" ? "pending" : assessment.rationale.trim() ? "completed" : "progress"}`}
+                    className={`status-badge px-[7px] py-[5px] min-w-18.5 rounded text-center text-xs font-bold ${assessment.decision === "not-assessed" ? "pending" : assessment.rationale.trim() ? "completed" : "progress"} `}
                   >
                     {decisionLabel}
                   </span>
                 </summary>
-                <div className="risk-identification-body">
+                <div className="risk-identification-body px-3 pt-0 pb-3 [border-top:1px_solid_var(--color-line-soft)]">
                   <p>{prompt.description}</p>
-                  <div className="risk-form-grid">
-                    <div className="risk-form-field">
+                  <div className="risk-form-grid p-5 grid grid-cols-2 gap-4.5 max-[650px]:grid-cols-1 max-[900px]:grid-cols-1">
+                    <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                       <label htmlFor={`prompt-${prompt.id}-decision`}>
                         Manufacturer&apos;s assessment
                       </label>
@@ -362,7 +362,7 @@ export default function RiskRegister({
                         </option>
                       </select>
                     </div>
-                    <div className="risk-form-field">
+                    <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                       <label htmlFor={`prompt-${prompt.id}-rationale`}>
                         Product-specific rationale
                       </label>
@@ -382,7 +382,7 @@ export default function RiskRegister({
                   </div>
                   {assessment.decision === "relevant" && (
                     <button
-                      className="secondary-button risk-identification-add"
+                      className="secondary-button ml-0"
                       type="button"
                       onClick={() => onAddRiskFromPrompt(prompt.id)}
                     >
@@ -397,12 +397,12 @@ export default function RiskRegister({
       </section>
 
       {risks.length === 0 ? (
-        <div className="risk-empty-state">
+        <div className="risk-empty-state px-5 py-[35px] text-muted text-center">
           <strong>No risk scenarios recorded yet.</strong>
           <p>Add a risk scenario to begin the register.</p>
         </div>
       ) : (
-        <div className="risk-register-list">
+        <div className="p-3.5">
           {risks.map((risk, index) => {
             const decisionDocumented =
               !!risk.residualRationale.trim() &&
@@ -412,16 +412,16 @@ export default function RiskRegister({
                   !!risk.benefitRiskRationale?.trim()));
 
             return (
-              <details className="risk-record" key={risk.id} open={index === 0}>
+              <details className="risk-record mb-2.5 border border-line rounded-lg bg-white overflow-hidden" key={risk.id} open={index === 0}>
                 <summary>
-                  <span className="risk-record-number">
+                  <span className="text-primary text-xs font-extrabold">
                     R-{String(index + 1).padStart(3, "0")}
                   </span>
-                  <span className="risk-record-title">
+                  <span className="col-2 row-1 overflow-hidden text-ink text-sm font-bold text-ellipsis max-[650px]:text-[0.8125rem]">
                     {risk.hazard.trim() || "New risk scenario"}
                   </span>
                   <span
-                    className={`status-badge ${risk.residualDecision === "not-assessed" ? "pending" : decisionDocumented ? "completed" : "progress"}`}
+                    className={`status-badge px-[7px] py-[5px] min-w-18.5 rounded text-center text-xs font-bold ${risk.residualDecision === "not-assessed" ? "pending" : decisionDocumented ? "completed" : "progress"} `}
                   >
                     {decisionOptions.find(
                       (option) => option.value === risk.residualDecision,
@@ -429,10 +429,10 @@ export default function RiskRegister({
                   </span>
                 </summary>
 
-                <div className="risk-record-body">
-                  <div className="risk-record-actions">
+                <div className="px-3.5 pt-0 pb-3.5 [border-top:1px_solid_var(--color-line-soft)]">
+                  <div className="flex justify-end pt-2.5">
                     <button
-                      className="risk-delete-button"
+                      className="px-2 py-[5px] border border-[#f1c8c8] rounded bg-[#fffafa] text-[#9f3030] text-xs hover:bg-[#fff0f0]"
                       type="button"
                       onClick={() =>
                         onChange(risks.filter((item) => item.id !== risk.id))
@@ -442,16 +442,16 @@ export default function RiskRegister({
                     </button>
                   </div>
                   {risk.sourcePromptId && (
-                    <p className="risk-identification-source">
+                    <p className="text-muted text-xs leading-[1.45]">
                       Individual scenario created from:{" "}
                       {RISK_IDENTIFICATION_PROMPTS.find(
                         (prompt) => prompt.id === risk.sourcePromptId,
                       )?.title ?? "Risk identification prompt"}
                     </p>
                   )}
-                  <div className="risk-form-grid">
+                  <div className="risk-form-grid p-5 grid grid-cols-2 gap-4.5 max-[650px]:grid-cols-1 max-[900px]:grid-cols-1">
                     {textFields.slice(0, 4).map((field) => (
-                      <div className="risk-form-field" key={field.key}>
+                      <div className="risk-form-field flex flex-col gap-[7px] min-w-0" key={field.key}>
                         <label htmlFor={`${risk.id}-${field.key}`}>
                           {field.label}
                         </label>
@@ -467,8 +467,8 @@ export default function RiskRegister({
                     ))}
                   </div>
 
-                  <h3 className="risk-subheading">Initial risk analysis</h3>
-                  <div className="risk-form-grid">
+                  <h3 className="mx-5 mt-5 mb-0 pt-3.5 [border-top:1px_solid_var(--color-line-soft)] text-ink text-sm">Initial risk analysis</h3>
+                  <div className="risk-form-grid p-5 grid grid-cols-2 gap-4.5 max-[650px]:grid-cols-1 max-[900px]:grid-cols-1">
                     {riskAssessmentInput(
                       `${risk.id}-initial-severity`,
                       "Severity of potential harm",
@@ -479,7 +479,7 @@ export default function RiskRegister({
                         : "Use the qualitative category or value defined in the manufacturer's method.",
                       "As defined in the risk management plan",
                     )}
-                    <div className="risk-form-field">
+                    <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                       <label htmlFor={`${risk.id}-initial-probability`}>
                         Probability of hazardous situation and resulting harm
                       </label>
@@ -502,7 +502,7 @@ export default function RiskRegister({
                           : "Include the probability of the hazardous situation and resulting harm, and any units or time horizon required by the method."}
                       </small>
                     </div>
-                    <div className="risk-form-field">
+                    <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                       <label htmlFor={`${risk.id}-initial-risk-evaluation`}>
                         Initial risk evaluation
                       </label>
@@ -520,7 +520,7 @@ export default function RiskRegister({
                         placeholder="Record the result using the manufacturer's method"
                       />
                     </div>
-                    <div className="risk-form-field">
+                    <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                       <label htmlFor={`${risk.id}-initial-criteria-comparison`}>
                         Comparison with predefined acceptability criteria
                       </label>
@@ -538,7 +538,7 @@ export default function RiskRegister({
                         placeholder="Identify the applicable plan criterion and document the comparison"
                       />
                     </div>
-                    <div className="risk-form-field">
+                    <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                       <label htmlFor={`${risk.id}-initial-rationale`}>
                         Rationale, evidence and assumptions
                       </label>
@@ -554,13 +554,13 @@ export default function RiskRegister({
                     </div>
                   </div>
 
-                  <h3 className="risk-subheading">Risk control measures</h3>
-                  <p className="risk-control-order-note">
+                  <h3 className="mx-5 mt-5 mb-0 pt-3.5 [border-top:1px_solid_var(--color-line-soft)] text-ink text-sm">Risk control measures</h3>
+                  <p className="mx-5 mt-2 mb-0 text-muted text-[0.8125rem] leading-normal">
                     Apply the control hierarchy where appropriate. For each
                     tier, record the measure or explain why it is not applied.
                   </p>
-                  <div className="risk-form-grid">
-                    <div className="risk-form-field">
+                  <div className="risk-form-grid p-5 grid grid-cols-2 gap-4.5 max-[650px]:grid-cols-1 max-[900px]:grid-cols-1">
+                    <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                       <label htmlFor={`${risk.id}-risk-controls`}>
                         Control selection and overall rationale
                       </label>
@@ -574,7 +574,7 @@ export default function RiskRegister({
                         placeholder="Summarise the selected controls and why they are appropriate"
                       />
                     </div>
-                    <div className="risk-form-field">
+                    <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                       <label htmlFor={`${risk.id}-inherently-safe-design`}>
                         1. Inherently safe design / risk elimination
                       </label>
@@ -603,7 +603,7 @@ export default function RiskRegister({
                           ),
                       )}
                     </div>
-                    <div className="risk-form-field">
+                    <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                       <label htmlFor={`${risk.id}-protective-measures`}>
                         2. Protective measures
                       </label>
@@ -628,7 +628,7 @@ export default function RiskRegister({
                           updateRisk(index, "protectiveMeasuresStatus", value),
                       )}
                     </div>
-                    <div className="risk-form-field">
+                    <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                       <label htmlFor={`${risk.id}-safety-information-training`}>
                         3. Information for safety and training
                       </label>
@@ -657,7 +657,7 @@ export default function RiskRegister({
                           ),
                       )}
                     </div>
-                    <div className="risk-form-field">
+                    <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                       <label htmlFor={`${risk.id}-control-owner`}>
                         Control owner / responsible person(s)
                       </label>
@@ -671,7 +671,7 @@ export default function RiskRegister({
                         placeholder="Name or role responsible for each measure"
                       />
                     </div>
-                    <div className="risk-form-field">
+                    <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                       <label htmlFor={`${risk.id}-control-implementation`}>
                         Implementation verification evidence
                       </label>
@@ -696,7 +696,7 @@ export default function RiskRegister({
                           updateRisk(index, "controlImplementationStatus", value),
                       )}
                     </div>
-                    <div className="risk-form-field">
+                    <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                       <label htmlFor={`${risk.id}-control-effectiveness`}>
                         Effectiveness verification evidence
                       </label>
@@ -721,7 +721,7 @@ export default function RiskRegister({
                           updateRisk(index, "controlEffectivenessStatus", value),
                       )}
                     </div>
-                    <div className="risk-form-field">
+                    <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                       <label htmlFor={`${risk.id}-control-introduced-risks`}>
                         Assessment of new risks introduced by controls
                       </label>
@@ -749,9 +749,9 @@ export default function RiskRegister({
                     />
                   </div>
 
-                  <div className="risk-form-grid">
+                  <div className="risk-form-grid p-5 grid grid-cols-2 gap-4.5 max-[650px]:grid-cols-1 max-[900px]:grid-cols-1">
                     {textFields.slice(4).map((field) => (
-                      <div className="risk-form-field" key={field.key}>
+                      <div className="risk-form-field flex flex-col gap-[7px] min-w-0" key={field.key}>
                         <label htmlFor={`${risk.id}-${field.key}`}>
                           {field.label}
                         </label>
@@ -767,8 +767,8 @@ export default function RiskRegister({
                     ))}
                   </div>
 
-                  <h3 className="risk-subheading">Residual risk evaluation</h3>
-                  <div className="risk-form-grid">
+                  <h3 className="mx-5 mt-5 mb-0 pt-3.5 [border-top:1px_solid_var(--color-line-soft)] text-ink text-sm">Residual risk evaluation</h3>
+                  <div className="risk-form-grid p-5 grid grid-cols-2 gap-4.5 max-[650px]:grid-cols-1 max-[900px]:grid-cols-1">
                     {riskAssessmentInput(
                       `${risk.id}-residual-severity`,
                       "Residual severity",
@@ -779,7 +779,7 @@ export default function RiskRegister({
                         : "Use the qualitative category or value defined in the manufacturer's method.",
                       "As defined in the risk management plan",
                     )}
-                    <div className="risk-form-field">
+                    <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                       <label htmlFor={`${risk.id}-residual-probability`}>
                         Residual probability of hazardous situation and harm
                       </label>
@@ -802,7 +802,7 @@ export default function RiskRegister({
                           : "Use the method, units and time horizon defined in the manufacturer's plan."}
                       </small>
                     </div>
-                    <div className="risk-form-field">
+                    <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                       <label htmlFor={`${risk.id}-residual-risk-evaluation`}>
                         Residual risk evaluation
                       </label>
@@ -820,7 +820,7 @@ export default function RiskRegister({
                         placeholder="Record the result using the manufacturer's method"
                       />
                     </div>
-                    <div className="risk-form-field">
+                    <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                       <label htmlFor={`${risk.id}-residual-criteria-comparison`}>
                         Comparison with acceptability criteria
                       </label>
@@ -838,7 +838,7 @@ export default function RiskRegister({
                         placeholder="Compare residual risk with the manufacturer's predefined criteria"
                       />
                     </div>
-                    <div className="risk-form-field">
+                    <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                       <label htmlFor={`${risk.id}-decision`}>
                         Manufacturer&apos;s residual risk decision
                       </label>
@@ -861,9 +861,9 @@ export default function RiskRegister({
                     </div>
                   </div>
 
-                  <div className="risk-form-grid">
+                  <div className="risk-form-grid p-5 grid grid-cols-2 gap-4.5 max-[650px]:grid-cols-1 max-[900px]:grid-cols-1">
                     {textFields.slice(6).map((field) => (
-                      <div className="risk-form-field" key={field.key}>
+                      <div className="risk-form-field flex flex-col gap-[7px] min-w-0" key={field.key}>
                         <label htmlFor={`${risk.id}-${field.key}`}>
                           {field.label}
                         </label>
@@ -878,7 +878,7 @@ export default function RiskRegister({
                       </div>
                     ))}
                     {risk.residualDecision === "benefit-risk-justified" && (
-                      <div className="risk-form-field">
+                      <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                         <label htmlFor={`${risk.id}-benefit-risk-rationale`}>
                           Benefit-risk justification
                         </label>

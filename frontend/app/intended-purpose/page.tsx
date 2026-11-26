@@ -1,7 +1,10 @@
 "use client";
 
+import MainContent from "@/components/MainContent";
+import PageHeader from "@/components/PageHeader";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Sidebar from "@/components/Sidebar";
 import {
   getProject,
   saveStageData,
@@ -142,78 +145,13 @@ export default function IntendedPurposePage() {
     form.primaryFunction.trim();
 
   return (
-    <div className="app-shell">
-      <aside className="sidebar">
-        <div className="brand">
-          <div className="brand-icon">MDR</div>
+    <div className="app-shell w-full min-w-0 min-h-dvh">
+      <Sidebar active="workflow" />
 
+      <MainContent>
+        <PageHeader>
           <div>
-            <div className="brand-name">MDR Navigator</div>
-            <div className="brand-subtitle">Certification Platform</div>
-          </div>
-        </div>
-
-        <nav className="navigation">
-          <button className="nav-item" onClick={() => router.push("/")}>
-            <span>▦</span>
-            Dashboard
-          </button>
-
-          <button className="nav-item" onClick={() => router.push("/project")}>
-            <span>＋</span>
-            Projects
-          </button>
-
-          <button
-            className="nav-item active"
-            onClick={() => router.push("/intended-purpose")}
-          >
-            <span>✓</span>
-            MDR Workflow
-          </button>
-
-          <button className="nav-item">
-            <span>▤</span>
-            Documents
-          </button>
-
-          <button className="nav-item">
-            <span>⚖</span>
-            Regulatory Sources
-          </button>
-
-          <button className="nav-item">
-            <span>◉</span>
-            Compliance Log
-          </button>
-        </nav>
-
-        <div className="sidebar-bottom">
-          <div className="assistant-card">
-            <div className="assistant-title">MDR AI Assistant</div>
-
-            <p>
-              Regulatory guidance and compliance assistance for your project.
-            </p>
-
-            <button>Open Assistant</button>
-          </div>
-
-          <div className="profile">
-            <div className="avatar">U</div>
-
-            <div>
-              <strong>User</strong>
-              <span>Project Manager</span>
-            </div>
-          </div>
-        </div>
-      </aside>
-
-      <main className="main-content">
-        <header className="topbar">
-          <div>
-            <div className="breadcrumb">
+            <div className="mb-[7px] text-subtle text-[0.8125rem] font-medium">
               Projects / AI Medical Device / Intended Purpose
             </div>
 
@@ -228,11 +166,11 @@ export default function IntendedPurposePage() {
             onPrimary={saveAndContinue}
             primaryDisabled={!isValid}
           />
-        </header>
+        </PageHeader>
 
-        <div className="page-container">
-          <div className="page-header">
-            <span className="step-label">STEP 02 · INTENDED PURPOSE</span>
+        <div className="page-container px-0 m-0 w-full min-w-0 pt-0 pb-6">
+          <div className="page-header mb-4">
+            <span className="inline-block mb-2 text-primary text-xs font-extrabold tracking-widest">STEP 02 · INTENDED PURPOSE</span>
 
             <h2>Define the intended purpose of the medical device</h2>
 
@@ -243,21 +181,21 @@ export default function IntendedPurposePage() {
             </p>
           </div>
 
-          <div className="progress-card">
-            <div className="progress-header">
+          <div>
+            <div className="progress-header flex items-center justify-between mb-[9px] text-subtle text-xs flex-wrap gap-3">
               <span>Certification progress</span>
               <strong>Step 2 of 13</strong>
             </div>
 
-            <div className="progress-track">
-              <div className="progress-fill" style={{ width: "15%" }} />
+            <div className="w-full h-[5px] overflow-hidden rounded-[99px] bg-[#e8edf2]">
+              <div className="h-full rounded-[inherit] bg-primary [transition:width_0.25s_ease]" style={{ width: "15%" }} />
             </div>
           </div>
 
-          <section className="form-card">
-            <div className="form-card-header">
+          <section className="form-card p-5 border border-line rounded-[11px] bg-white shadow-panel mb-4 max-[650px]:p-4">
+            <div className="form-card-header flex items-center gap-3 mb-3.5 flex-wrap">
               <div>
-                <span className="section-number">01</span>
+                <span>01</span>
 
                 <div>
                   <h3>Device identification</h3>
@@ -267,8 +205,8 @@ export default function IntendedPurposePage() {
               </div>
             </div>
 
-            <div className="form-grid">
-              <div className="form-field">
+            <div className="form-grid grid grid-cols-2 gap-4 max-[900px]:grid-cols-1">
+              <div className="form-field mb-3">
                 <label>
                   Device name
                   <span>*</span>
@@ -281,7 +219,7 @@ export default function IntendedPurposePage() {
                 />
               </div>
 
-              <div className="form-field">
+              <div className="form-field mb-3">
                 <label>
                   Manufacturer
                   <span>*</span>
@@ -296,10 +234,10 @@ export default function IntendedPurposePage() {
             </div>
           </section>
 
-          <section className="form-card">
-            <div className="form-card-header">
+          <section className="form-card p-5 border border-line rounded-[11px] bg-white shadow-panel mb-4 max-[650px]:p-4">
+            <div className="form-card-header flex items-center gap-3 mb-3.5 flex-wrap">
               <div>
-                <span className="section-number">02</span>
+                <span>02</span>
 
                 <div>
                   <h3>Intended purpose</h3>
@@ -311,7 +249,7 @@ export default function IntendedPurposePage() {
               </div>
             </div>
 
-            <div className="form-field">
+            <div className="form-field mb-3">
               <label>
                 What is the intended medical purpose of the device?
                 <span>*</span>
@@ -331,7 +269,7 @@ export default function IntendedPurposePage() {
               </small>
             </div>
 
-            <div className="form-field">
+            <div className="form-field mb-3">
               <label>
                 What is the primary function of the device?
                 <span>*</span>
@@ -346,10 +284,10 @@ export default function IntendedPurposePage() {
             </div>
           </section>
 
-          <section className="form-card">
-            <div className="form-card-header">
+          <section className="form-card p-5 border border-line rounded-[11px] bg-white shadow-panel mb-4 max-[650px]:p-4">
+            <div className="form-card-header flex items-center gap-3 mb-3.5 flex-wrap">
               <div>
-                <span className="section-number">03</span>
+                <span>03</span>
 
                 <div>
                   <h3>Intended users and population</h3>
@@ -362,8 +300,8 @@ export default function IntendedPurposePage() {
               </div>
             </div>
 
-            <div className="form-grid">
-              <div className="form-field">
+            <div className="form-grid grid grid-cols-2 gap-4 max-[900px]:grid-cols-1">
+              <div className="form-field mb-3">
                 <label>
                   Intended users
                   <span>*</span>
@@ -377,7 +315,7 @@ export default function IntendedPurposePage() {
                 />
               </div>
 
-              <div className="form-field">
+              <div className="form-field mb-3">
                 <label>Intended patient population</label>
 
                 <textarea
@@ -392,10 +330,10 @@ export default function IntendedPurposePage() {
             </div>
           </section>
 
-          <section className="form-card">
-            <div className="form-card-header">
+          <section className="form-card p-5 border border-line rounded-[11px] bg-white shadow-panel mb-4 max-[650px]:p-4">
+            <div className="form-card-header flex items-center gap-3 mb-3.5 flex-wrap">
               <div>
-                <span className="section-number">04</span>
+                <span>04</span>
 
                 <div>
                   <h3>Clinical context</h3>
@@ -408,7 +346,7 @@ export default function IntendedPurposePage() {
               </div>
             </div>
 
-            <div className="form-field">
+            <div className="form-field mb-3">
               <label>Medical condition or clinical indication</label>
 
               <textarea
@@ -421,8 +359,8 @@ export default function IntendedPurposePage() {
               />
             </div>
 
-            <div className="form-grid">
-              <div className="form-field">
+            <div className="form-grid grid grid-cols-2 gap-4 max-[900px]:grid-cols-1">
+              <div className="form-field mb-3">
                 <label>Clinical use</label>
 
                 <select
@@ -445,7 +383,7 @@ export default function IntendedPurposePage() {
                 </select>
               </div>
 
-              <div className="form-field">
+              <div className="form-field mb-3">
                 <label>Intended environment</label>
 
                 <select
@@ -470,8 +408,8 @@ export default function IntendedPurposePage() {
             </div>
           </section>
 
-          <div className="regulatory-note">
-            <div className="note-icon">⚖</div>
+          <div className="regulatory-note px-4 py-3.5 flex items-start gap-3 mt-[15px] border border-line rounded-lg bg-white">
+            <div>⚖</div>
 
             <div>
               <strong>Regulatory checkpoint</strong>
@@ -493,7 +431,7 @@ export default function IntendedPurposePage() {
             primaryDisabled={!isValid}
           />
         </div>
-      </main>
+      </MainContent>
     </div>
   );
 }

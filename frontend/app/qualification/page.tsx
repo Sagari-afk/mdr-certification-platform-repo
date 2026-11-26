@@ -441,10 +441,10 @@ export default function QualificationPage() {
     const clinicalImpact = answers["clinical-impact-risk"] === "yes";
 
     return (
-      <div className="qualification-page">
-        <header className="setup-header">
-          <div className="setup-brand">
-            <div className="brand-icon">MDR</div>
+      <div className="min-h-screen bg-canvas">
+        <header className="px-(--page-gutter) py-4 min-h-18 gap-4 flex-wrap flex items-center justify-between bg-white [border-bottom:1px_solid_var(--color-line)] max-[650px]:px-[15px] max-[650px]:py-0 max-[650px]:h-auto max-[650px]:flex-wrap max-[900px]:items-start">
+          <div className="setup-brand flex items-center gap-[11px]">
+            <div className="brand-icon w-10.5 h-10.5 flex items-center justify-center rounded-[9px] bg-primary text-white text-sm font-extrabold tracking-[0.04em] shrink-0">MDR</div>
 
             <div>
               <strong>MDR Navigator</strong>
@@ -465,11 +465,11 @@ export default function QualificationPage() {
           />
         </header>
 
-        <main className="qualification-container">
-          <div className="result-card">
-            <div className="result-icon">✓</div>
+        <main className="qualification-container px-0 mx-auto my-0 w-[min(70rem,calc(100%-2*var(--page-gutter)))] pt-10.5 pb-15 max-[650px]:w-[calc(100%-2*var(--page-gutter))] max-[650px]:pt-[25px]">
+          <div className="result-card p-8.5 border border-line rounded-[11px] bg-white shadow-panel max-[650px]:p-4">
+            <div className="w-11 h-11 flex items-center justify-center mb-4.5 rounded-full bg-success-soft text-success text-[1.375rem] font-bold">✓</div>
 
-            <span className="setup-label">REGULATORY QUALIFICATION</span>
+            <span className="block mb-[9px] text-primary text-xs font-extrabold tracking-[0.08em]">REGULATORY QUALIFICATION</span>
 
             <h1>Qualification assessment completed</h1>
 
@@ -478,23 +478,23 @@ export default function QualificationPage() {
               predbežný regulačný profil posudzovaného výrobku.
             </p>
 
-            <div className="qualification-summary">
-              <div className="summary-item">
+            <div className="qualification-summary grid grid-cols-2 gap-[9px] mb-[15px] max-[650px]:grid-cols-1">
+              <div className="summary-item p-[13px] border border-line-soft rounded-[7px] bg-surface-soft">
                 <span>Medical purpose</span>
                 <strong>{medicalPurpose ? "Yes" : "No"}</strong>
               </div>
 
-              <div className="summary-item">
+              <div className="summary-item p-[13px] border border-line-soft rounded-[7px] bg-surface-soft">
                 <span>Software</span>
                 <strong>{software ? "Yes" : "No"}</strong>
               </div>
 
-              <div className="summary-item">
+              <div className="summary-item p-[13px] border border-line-soft rounded-[7px] bg-surface-soft">
                 <span>Medical function</span>
                 <strong>{medicalFunction ? "Yes" : "No"}</strong>
               </div>
 
-              <div className="summary-item">
+              <div className="summary-item p-[13px] border border-line-soft rounded-[7px] bg-surface-soft">
                 <span>Clinical impact</span>
                 <strong>
                   {clinicalImpact ? "Potential impact" : "Not indicated"}
@@ -502,9 +502,9 @@ export default function QualificationPage() {
               </div>
             </div>
 
-            <section className="saved-answers-section">
+            <section className="saved-answers-section mx-0 my-5">
               <h2>Vaše odpovede</h2>
-              <div className="qualification-summary saved-answers">
+              <div className="qualification-summary grid grid-cols-2 gap-[9px] mb-[15px] max-[650px]:grid-cols-1 saved-answers">
                 {questions.map((item, index) => {
                   const selectedOption = item.options.find(
                     (option) => option.value === answers[item.id],
@@ -512,14 +512,14 @@ export default function QualificationPage() {
                   const customAnswer = customAnswers[item.id];
 
                   return (
-                    <div className="summary-item saved-answer" key={item.id}>
-                      <div className="saved-answer-content">
-                        <p className="saved-answer-question">{item.title}</p>
+                    <div className="summary-item p-[13px] border border-line-soft rounded-[7px] bg-surface-soft flex items-center justify-between gap-4" key={item.id}>
+                      <div className="saved-answer-content min-w-0">
+                        <p className="m-0 text-muted text-[0.8125rem] leading-normal">{item.title}</p>
                         <strong>
                           {selectedOption?.label ?? "Nezodpovedané"}
                         </strong>
                         {customAnswer && (
-                          <p className="saved-answer-custom">{customAnswer}</p>
+                          <p className="mx-0 mt-[5px] mb-0 text-muted text-[0.8125rem] leading-normal">{customAnswer}</p>
                         )}
                       </div>
                       <button
@@ -538,7 +538,7 @@ export default function QualificationPage() {
               </div>
             </section>
 
-            <div className="qualification-result">
+            <div className="qualification-result p-[15px] border border-[#dceaf3] rounded-lg bg-[#f5fafd]">
               <div>
                 <span>Preliminary regulatory status</span>
 
@@ -550,7 +550,7 @@ export default function QualificationPage() {
               </div>
             </div>
 
-            <div className="result-warning">
+            <div className="result-warning p-3.5 mt-[15px] border border-[#f3dfc3] rounded-lg bg-warning-soft">
               <strong>Regulatory verification required</strong>
 
               <p>
@@ -560,7 +560,7 @@ export default function QualificationPage() {
               </p>
             </div>
 
-            <div className="result-actions">
+            <div className="result-actions flex justify-between gap-2.5 mt-5.5 max-[650px]:flex-col">
               <button className="secondary-button" onClick={reviewAnswers}>
                 ← Upraviť odpovede
               </button>
@@ -591,10 +591,10 @@ export default function QualificationPage() {
   const progress = ((current + 1) / questions.length) * 100;
 
   return (
-    <div className="qualification-page">
-      <header className="setup-header">
-        <div className="setup-brand">
-          <div className="brand-icon">MDR</div>
+    <div className="min-h-screen bg-canvas">
+      <header className="px-(--page-gutter) py-4 min-h-18 gap-4 flex-wrap flex items-center justify-between bg-white [border-bottom:1px_solid_var(--color-line)] max-[650px]:px-[15px] max-[650px]:py-0 max-[650px]:h-auto max-[650px]:flex-wrap max-[900px]:items-start">
+        <div className="setup-brand flex items-center gap-[11px]">
+          <div className="brand-icon w-10.5 h-10.5 flex items-center justify-center rounded-[9px] bg-primary text-white text-sm font-extrabold tracking-[0.04em] shrink-0">MDR</div>
 
           <div>
             <strong>MDR Navigator</strong>
@@ -613,9 +613,9 @@ export default function QualificationPage() {
         />
       </header>
 
-      <main className="qualification-container">
-        <div className="qualification-header">
-          <span className="setup-label">
+      <main className="qualification-container px-0 mx-auto my-0 w-[min(70rem,calc(100%-2*var(--page-gutter)))] pt-10.5 pb-15 max-[650px]:w-[calc(100%-2*var(--page-gutter))] max-[650px]:pt-[25px]">
+        <div className="qualification-header mb-[25px]">
+          <span className="block mb-[9px] text-primary text-xs font-extrabold tracking-[0.08em]">
             STEP 01 · REGULATORY QUALIFICATION
           </span>
 
@@ -628,7 +628,7 @@ export default function QualificationPage() {
           </p>
         </div>
 
-        <div className="qualification-progress">
+        <div className="px-[17px] py-3.5 mb-4 border border-line rounded-[9px] bg-white">
           <div>
             <span>Assessment progress</span>
 
@@ -637,9 +637,9 @@ export default function QualificationPage() {
             </strong>
           </div>
 
-          <div className="progress-track">
+          <div className="w-full h-[5px] overflow-hidden rounded-[99px] bg-[#e8edf2]">
             <div
-              className="progress-fill"
+              className="h-full rounded-[inherit] bg-primary [transition:width_0.25s_ease]"
               style={{
                 width: `${progress}%`,
               }}
@@ -647,29 +647,29 @@ export default function QualificationPage() {
           </div>
         </div>
 
-        <div className="question-card">
-          <div className="question-number">QUESTION {current + 1}</div>
+        <div className="question-card p-[27px] border border-line rounded-[11px] bg-white shadow-panel max-[650px]:p-4">
+          <div className="text-subtle text-xs font-extrabold tracking-widest">QUESTION {current + 1}</div>
 
           <h2>{question.title}</h2>
 
-          <p className="question-description">{question.description}</p>
+          <p className="mx-0 max-w-[780px] mt-2.5 mb-[19px] text-muted text-sm leading-[1.65]">{question.description}</p>
 
-          <div className="legal-basis">
+          <div className="legal-basis px-[13px] py-[11px] flex items-start gap-[11px] mb-5 border border-[#dceaf3] rounded-[7px] bg-[#f5fafd] max-[650px]:h-auto max-[650px]:flex-wrap">
             <span>Regulatory basis</span>
             <strong>{question.legalBasis}</strong>
           </div>
 
-          <div className="answer-buttons">
+          <div className="flex flex-col gap-[9px]">
             {question.options.map((option) => (
               <button
                 key={option.value}
                 type="button"
-                className={`answer-button ${
+                className={`answer-button p-3.5 w-full grid grid-cols-[20px_minmax(0,1fr)_20px] items-center gap-3 border border-line rounded-lg bg-white text-left [transition:border-color_0.15s_ease,background_0.15s_ease,box-shadow_0.15s_ease] hover:border-[#b9d4e5] hover:bg-[#fbfdff] ${
                   answers[question.id] === option.value ? "selected" : ""
-                }`}
+                } `}
                 onClick={() => answerQuestion(option.value)}
               >
-                <span className="answer-icon">
+                <span>
                   {option.value === "yes"
                     ? "✓"
                     : option.value === "no"
@@ -687,7 +687,7 @@ export default function QualificationPage() {
           </div>
 
           {question.allowCustomInput && answers[question.id] === "other" && (
-            <div className="custom-answer">
+            <div className="custom-answer p-[15px] mt-3.5 border border-[#dceaf3] rounded-lg bg-[#f8fbfd]">
               <label htmlFor="custom-output">{question.customInputLabel}</label>
 
               <textarea
@@ -713,7 +713,7 @@ export default function QualificationPage() {
 
               <button
                 type="button"
-                className="primary-button continue-button"
+                className="primary-button mt-3"
                 onClick={continueQuestion}
                 disabled={!customAnswers[question.id]?.trim()}
               >
@@ -722,7 +722,7 @@ export default function QualificationPage() {
             </div>
           )}
 
-          <div className="question-footer">
+          <div className="question-footer flex items-center justify-between gap-[15px] mt-[23px] pt-[15px] [border-top:1px_solid_var(--color-line-soft)] text-subtle text-xs leading-[1.4] max-[650px]:h-auto max-[650px]:flex-wrap">
             <span>
               Odpoveď bude uložená ako súčasť regulačného posúdenia projektu.
             </span>
@@ -730,7 +730,7 @@ export default function QualificationPage() {
             {current > 0 && (
               <button
                 type="button"
-                className="text-button"
+                className="px-0 py-[5px] border-0 bg-transparent text-primary text-xs font-bold hover:text-primary-dark"
                 onClick={() => setCurrent((previous) => previous - 1)}
               >
                 ← Previous question
@@ -739,7 +739,7 @@ export default function QualificationPage() {
           </div>
         </div>
 
-        <div className="regulatory-note">
+        <div className="regulatory-note px-4 py-3.5 flex items-start gap-3 mt-[15px] border border-line rounded-lg bg-white">
           <span>⚖</span>
 
           <div>

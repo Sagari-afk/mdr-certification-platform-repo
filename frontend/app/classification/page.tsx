@@ -1,5 +1,6 @@
 "use client";
 
+import PageHeader from "@/components/PageHeader";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -145,13 +146,13 @@ export default function ClassificationPage() {
     const result = determineClassification();
 
     return (
-      <div className="app-shell">
-        <header className="topbar">
-          <div className="brand">
-            <div className="brand-icon">MDR</div>
+      <div className="app-shell w-full min-w-0 min-h-dvh">
+        <PageHeader>
+          <div className="brand px-2 flex items-center gap-3 pt-1 pb-7">
+            <div className="brand-icon w-10.5 h-10.5 flex items-center justify-center rounded-[9px] bg-primary text-white text-sm font-extrabold tracking-[0.04em] shrink-0">MDR</div>
             <div>
-              <div className="brand-name">MDR Navigator</div>
-              <div className="brand-subtitle">Certification Platform</div>
+              <div className="brand-name text-white text-[1.0625rem] font-bold leading-[1.2]">MDR Navigator</div>
+              <div className="brand-subtitle mt-1 text-sidebar-muted text-[0.8125rem] leading-[1.2]">Certification Platform</div>
             </div>
           </div>
 
@@ -163,19 +164,19 @@ export default function ClassificationPage() {
             onPrimary={saveAndContinue}
             primaryLabel="Continue to Requirements →"
           />
-        </header>
+        </PageHeader>
 
-        <main className="qualification-container">
-          <div className="result-card">
-            <div className="result-icon">✓</div>
+        <main className="qualification-container px-0 mx-auto my-0 w-[min(70rem,calc(100%-2*var(--page-gutter)))] pt-10.5 pb-15 max-[650px]:w-[calc(100%-2*var(--page-gutter))] max-[650px]:pt-[25px]">
+          <div className="result-card p-8.5 border border-line rounded-[11px] bg-white shadow-panel max-[650px]:p-4">
+            <div className="w-11 h-11 flex items-center justify-center mb-4.5 rounded-full bg-success-soft text-success text-[1.375rem] font-bold">✓</div>
 
-            <span className="setup-label">STEP 03 · CLASSIFICATION</span>
+            <span className="block mb-[9px] text-primary text-xs font-extrabold tracking-[0.08em]">STEP 03 · CLASSIFICATION</span>
 
             <h1>Classification assessment completed</h1>
 
             <p>Preliminary classification computed from your answers.</p>
 
-            <div className="qualification-result">
+            <div className="qualification-result p-[15px] border border-[#dceaf3] rounded-lg bg-[#f5fafd]">
               <div>
                 <span>Preliminary classification</span>
 
@@ -183,7 +184,7 @@ export default function ClassificationPage() {
               </div>
             </div>
 
-            <div className="result-actions">
+            <div className="result-actions flex justify-between gap-2.5 mt-5.5 max-[650px]:flex-col">
               <button
                 className="secondary-button"
                 onClick={() => setShowResult(false)}
@@ -206,15 +207,15 @@ export default function ClassificationPage() {
   }
 
   return (
-    <div className="app-shell">
-      <header className="topbar">
-        <div className="brand">
-          <div className="brand-icon">MDR</div>
+    <div className="app-shell w-full min-w-0 min-h-dvh">
+      <PageHeader>
+        <div className="brand px-2 flex items-center gap-3 pt-1 pb-7">
+          <div className="brand-icon w-10.5 h-10.5 flex items-center justify-center rounded-[9px] bg-primary text-white text-sm font-extrabold tracking-[0.04em] shrink-0">MDR</div>
 
           <div>
-            <div className="brand-name">MDR Navigator</div>
+            <div className="brand-name text-white text-[1.0625rem] font-bold leading-[1.2]">MDR Navigator</div>
 
-            <div className="brand-subtitle">Certification Platform</div>
+            <div className="brand-subtitle mt-1 text-sidebar-muted text-[0.8125rem] leading-[1.2]">Certification Platform</div>
           </div>
         </div>
 
@@ -223,11 +224,11 @@ export default function ClassificationPage() {
           onSaveDraft={saveDraft}
           onBackToProject={backToProject}
         />
-      </header>
+      </PageHeader>
 
-      <main className="qualification-container">
-        <div className="qualification-header">
-          <span className="setup-label">STEP 03 · CLASSIFICATION</span>
+      <main className="qualification-container px-0 mx-auto my-0 w-[min(70rem,calc(100%-2*var(--page-gutter)))] pt-10.5 pb-15 max-[650px]:w-[calc(100%-2*var(--page-gutter))] max-[650px]:pt-[25px]">
+        <div className="qualification-header mb-[25px]">
+          <span className="block mb-[9px] text-primary text-xs font-extrabold tracking-[0.08em]">STEP 03 · CLASSIFICATION</span>
 
           <h1>Medical Device Classification</h1>
 
@@ -237,21 +238,21 @@ export default function ClassificationPage() {
           </p>
         </div>
 
-        <div className="question-card">
-          <div className="question-number">QUESTION {current + 1}</div>
+        <div className="question-card p-[27px] border border-line rounded-[11px] bg-white shadow-panel max-[650px]:p-4">
+          <div className="text-subtle text-xs font-extrabold tracking-widest">QUESTION {current + 1}</div>
 
           <h2>{question.title}</h2>
 
           {question.description && (
-            <p className="question-description">{question.description}</p>
+            <p className="mx-0 max-w-[780px] mt-2.5 mb-[19px] text-muted text-sm leading-[1.65]">{question.description}</p>
           )}
 
-          <div className="answer-buttons">
+          <div className="flex flex-col gap-[9px]">
             {question.options.map((option) => (
               <button
                 key={option.value}
                 type="button"
-                className={`answer-button ${answers[question.id] === option.value ? "selected" : ""}`}
+                className={`answer-button p-3.5 w-full grid grid-cols-[20px_minmax(0,1fr)_20px] items-center gap-3 border border-line rounded-lg bg-white text-left [transition:border-color_0.15s_ease,background_0.15s_ease,box-shadow_0.15s_ease] hover:border-[#b9d4e5] hover:bg-[#fbfdff] ${answers[question.id] === option.value ? "selected" : ""} `}
                 onClick={() => answerQuestion(option.value)}
               >
                 <div>
@@ -263,7 +264,7 @@ export default function ClassificationPage() {
             ))}
           </div>
 
-          <div className="question-actions">
+          <div className="question-actions flex flex-wrap items-center gap-2.5 max-[650px]:w-full max-[650px]:items-stretch">
             <button
               type="button"
               className="secondary-button"

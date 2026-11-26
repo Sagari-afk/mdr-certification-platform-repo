@@ -60,8 +60,8 @@ export default function RiskBenefitAnalysisForm({
       : "Not completed";
 
   return (
-    <section className="workflow-panel risk-module-panel">
-      <div className="panel-header">
+    <section className="border border-line rounded-card bg-surface shadow-card overflow-hidden mb-4.5 overflow-hidden">
+      <div className="panel-header p-5 flex items-start justify-between [border-bottom:1px_solid_var(--color-line-soft)]">
         <div>
           <h2>Benefit-Risk Analysis</h2>
           <p>
@@ -71,7 +71,7 @@ export default function RiskBenefitAnalysisForm({
           </p>
         </div>
         <span
-          className={`status-badge ${analysis.approvalStatus === "approved" ? "completed" : analysis.approvalStatus === "in-review" ? "progress" : "pending"}`}
+          className={`status-badge px-[7px] py-[5px] min-w-18.5 rounded text-center text-xs font-bold ${analysis.approvalStatus === "approved" ? "completed" : analysis.approvalStatus === "in-review" ? "progress" : "pending"} `}
         >
           {analysis.approvalStatus === "in-review"
             ? "In review"
@@ -81,7 +81,7 @@ export default function RiskBenefitAnalysisForm({
         </span>
       </div>
 
-      <div className="risk-plan-linked-context">
+      <div className="risk-plan-linked-context px-[15px] py-3.5 mx-5 my-0 border border-[#d5e5ee] rounded-[7px] bg-[#f3f9fc]">
         <strong>Linked clinical evaluation</strong>
         <dl>
           <div>
@@ -97,15 +97,15 @@ export default function RiskBenefitAnalysisForm({
         </dl>
       </div>
 
-      <div className="risk-review-notice risk-benefit-notice">
+      <div className="max-w-[650px] text-[#475569] text-[0.8125rem] leading-normal px-3.5 py-3 mx-5 max-w-none mt-4 mb-0 border border-line-soft rounded-md bg-surface-soft">
         Base the analysis on the device&apos;s intended purpose, clinical
         evidence, use conditions, and the residual risks recorded in the
         register. The conclusion and its rationale are manufacturer decisions;
         no numeric ratio or automatic acceptance threshold is applied.
       </div>
 
-      <div className="risk-form-grid">
-        <div className="risk-form-field">
+      <div className="risk-form-grid p-5 grid grid-cols-2 gap-4.5 max-[650px]:grid-cols-1 max-[900px]:grid-cols-1">
+        <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
           <label htmlFor="benefit-risk-clinical-benefits">
             Identified clinical benefits
           </label>
@@ -119,7 +119,7 @@ export default function RiskBenefitAnalysisForm({
             placeholder="Describe the intended clinical benefits and relevant outcomes for the intended population."
           />
         </div>
-        <div className="risk-form-field">
+        <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
           <label htmlFor="benefit-risk-evidence">
             Evidence supporting the clinical benefits
           </label>
@@ -133,7 +133,7 @@ export default function RiskBenefitAnalysisForm({
             placeholder="Reference clinical evaluation findings, data sources, endpoints and relevant limitations."
           />
         </div>
-        <div className="risk-form-field">
+        <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
           <label htmlFor="benefit-risk-residual-risks">
             Assessment of residual risks
           </label>
@@ -147,7 +147,7 @@ export default function RiskBenefitAnalysisForm({
             placeholder="Assess the residual risks individually and overall, including interactions, uncertainty and relevant use conditions. Reference risk IDs."
           />
         </div>
-        <div className="risk-form-field">
+        <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
           <label htmlFor="benefit-risk-comparison">
             Benefit-risk analysis and comparison
           </label>
@@ -161,7 +161,7 @@ export default function RiskBenefitAnalysisForm({
             placeholder="Explain how the clinical benefits compare with the residual risks for the intended purpose and population."
           />
         </div>
-        <div className="risk-form-field">
+        <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
           <label htmlFor="benefit-risk-conclusion">
             Overall manufacturer conclusion
           </label>
@@ -193,7 +193,7 @@ export default function RiskBenefitAnalysisForm({
             does not infer it from scores or thresholds.
           </small>
         </div>
-        <div className="risk-form-field">
+        <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
           <label htmlFor="benefit-risk-acceptability-rationale">
             Rationale for acceptability
           </label>
@@ -207,7 +207,7 @@ export default function RiskBenefitAnalysisForm({
             placeholder="Justify the conclusion against the manufacturer's criteria and identify any conditions, limitations or remaining uncertainties."
           />
         </div>
-        <div className="risk-form-field">
+        <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
           <label htmlFor="benefit-risk-approval-status">
             Document approval status
           </label>
@@ -230,7 +230,7 @@ export default function RiskBenefitAnalysisForm({
             electronic signature.
           </small>
         </div>
-        <div className="risk-form-field">
+        <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
           <label htmlFor="benefit-risk-approver">
             Approver / responsible person
           </label>
@@ -244,7 +244,7 @@ export default function RiskBenefitAnalysisForm({
             placeholder="Name and role"
           />
         </div>
-        <div className="risk-form-field">
+        <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
           <label htmlFor="benefit-risk-approval-date">Approval date</label>
           <input
             id="benefit-risk-approval-date"
@@ -257,7 +257,7 @@ export default function RiskBenefitAnalysisForm({
         </div>
       </div>
 
-      <div className="risk-form-grid risk-benefit-evidence">
+      <div className="risk-form-grid p-5 grid grid-cols-2 gap-4.5 max-[650px]:grid-cols-1 max-[900px]:grid-cols-1">
         <RiskEvidenceReferencesEditor
           idPrefix="benefit-risk"
           label="Clinical evidence references"
@@ -268,7 +268,7 @@ export default function RiskBenefitAnalysisForm({
         />
       </div>
 
-      <div className="risk-benefit-linked-risks">
+      <div className="risk-benefit-linked-risks px-5 pt-0 pb-4.5 [border-top:1px_solid_var(--color-line-soft)]">
         <h3>Residual risks in the register</h3>
         {risks.length > 0 ? (
           <ul>

@@ -1,7 +1,10 @@
 "use client";
 
+import MainContent from "@/components/MainContent";
+import PageHeader from "@/components/PageHeader";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Sidebar from "@/components/Sidebar";
 import RiskBenefitAnalysisForm from "@/components/risk-management/RiskBenefitAnalysisForm";
 import RiskManagementPlanForm from "@/components/risk-management/RiskManagementPlanForm";
 import RiskManagementReport from "@/components/risk-management/RiskManagementReport";
@@ -254,76 +257,13 @@ export default function RiskManagementPage() {
   };
 
   return (
-    <div className="app-shell">
-      <aside className="sidebar">
-        <div className="brand">
-          <div className="brand-icon">MDR</div>
+    <div className="app-shell w-full min-w-0 min-h-dvh">
+      <Sidebar active="workflow" />
+
+      <MainContent>
+        <PageHeader className="risk-module-header items-start gap-5 max-[1100px]:items-start max-[1100px]:flex-col">
           <div>
-            <div className="brand-name">MDR Navigator</div>
-            <div className="brand-subtitle">Certification Platform</div>
-          </div>
-        </div>
-
-        <nav className="navigation" aria-label="Main navigation">
-          <button className="nav-item" onClick={() => router.push("/")}>
-            <span>▦</span>
-            Dashboard
-          </button>
-          <button className="nav-item" onClick={() => router.push("/project")}>
-            <span>＋</span>
-            Projects
-          </button>
-          <button
-            className="nav-item active"
-            onClick={() => router.push("/qualification")}
-          >
-            <span>✓</span>
-            MDR Workflow
-          </button>
-          <button className="nav-item" onClick={() => router.push("/documents")}>
-            <span>▤</span>
-            Documents
-          </button>
-          <button
-            className="nav-item"
-            onClick={() => router.push("/regulatory-sources")}
-          >
-            <span>⚖</span>
-            Regulatory Sources
-          </button>
-          <button
-            className="nav-item"
-            onClick={() => router.push("/compliance-log")}
-          >
-            <span>◉</span>
-            Compliance Log
-          </button>
-        </nav>
-
-        <div className="sidebar-bottom">
-          <div className="assistant-card">
-            <div className="assistant-title">MDR AI Assistant</div>
-            <p>
-              Regulatory guidance and compliance assistance for your project.
-            </p>
-            <button onClick={() => router.push("/assistant")}>
-              Open Assistant
-            </button>
-          </div>
-          <div className="profile">
-            <div className="avatar">U</div>
-            <div>
-              <strong>User</strong>
-              <span>Project Manager</span>
-            </div>
-          </div>
-        </div>
-      </aside>
-
-      <main className="main-content risk-module-page">
-        <header className="topbar risk-module-header">
-          <div>
-            <div className="breadcrumb">
+            <div className="mb-[7px] text-subtle text-[0.8125rem] font-medium">
               {project?.name || "Project"} / MDR Workflow / Risk Management
             </div>
             <h1>Risk Management</h1>
@@ -332,7 +272,7 @@ export default function RiskManagementPage() {
               within this MDR project.
             </p>
           </div>
-          <div className="topbar-actions risk-no-print">
+          <div className="topbar-actions flex items-center gap-2.5 flex-wrap max-[650px]:w-full max-[650px]:items-stretch risk-no-print">
             <button
               className="secondary-button"
               onClick={saveDraft}
@@ -355,38 +295,38 @@ export default function RiskManagementPage() {
               Save &amp; Continue →
             </button>
           </div>
-        </header>
+        </PageHeader>
 
-        <nav className="risk-module-tabs risk-no-print" aria-label="Risk management sections">
+        <nav className="p-[5px] mx-0 flex overflow-x-auto gap-[5px] mt-0 mb-4.5 border border-line rounded-[9px] bg-white shadow-card max-[650px]:overflow-x-auto risk-no-print" aria-label="Risk management sections">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               type="button"
-              className={`risk-module-tab ${activeTab === tab.id ? "active" : ""}`}
+              className={`risk-module-tab px-[13px] py-0 inline-flex shrink-0 items-center gap-[7px] min-h-11 border-0 rounded-md bg-transparent text-muted text-sm font-semibold hover:bg-surface-soft hover:text-ink max-[650px]:px-2.5 max-[650px]:py-0 max-[650px]:shrink-0 ${activeTab === tab.id ? "active" : ""} `}
               aria-current={activeTab === tab.id ? "page" : undefined}
               onClick={() => setActiveTab(tab.id)}
             >
               {tab.label}
               {tab.id === "register" && risks.length > 0 && (
-                <span className="risk-tab-count">{risks.length}</span>
+                <span className="px-[5px] py-0.5 min-w-4.5 rounded-card bg-white text-xs text-center">{risks.length}</span>
               )}
             </button>
           ))}
         </nav>
 
         {message && (
-          <div className="risk-module-message" role="status" aria-live="polite">
+          <div className="px-3.5 py-[11px] mb-[15px] border border-[#cbdceb] rounded-[7px] bg-[#f0f7fc] text-[#174e72] text-sm" role="status" aria-live="polite">
             {message}
           </div>
         )}
 
         {activeTab === "overview" && (
           <>
-            <section className="summary-grid" aria-label="Risk management status">
-              <div className="summary-card">
-                <div className="summary-label">STAGE STATUS</div>
-                <div className="progress-row">
-                  <div className="progress-circle">
+            <section className="summary-grid grid grid-cols-[minmax(220px,1.15fr)_minmax(190px,1fr)_minmax(190px,1fr)_minmax(190px,1fr)] gap-3.5 mb-4.5 max-[1200px]:grid-cols-2 max-[650px]:grid-cols-1" aria-label="Risk management status">
+              <div className="summary-card p-5 min-h-[130px] border border-line rounded-card bg-surface shadow-card">
+                <div className="mb-3.5 text-subtle text-xs font-extrabold tracking-[0.08em]">STAGE STATUS</div>
+                <div className="progress-row flex items-center gap-3">
+                  <div className="progress-circle w-13 h-13 flex items-center justify-center [border:4px_solid_#d9eaf5] rounded-full bg-white">
                     <div>{isCompleted ? "✓" : "05"}</div>
                   </div>
                   <div>
@@ -395,21 +335,21 @@ export default function RiskManagementPage() {
                   </div>
                 </div>
               </div>
-              <div className="summary-card">
-                <div className="summary-label">LINKED MDR STAGES</div>
-                <div className="summary-value">
-                  {linkedStages} <span className="risk-summary-total">/ 4</span>
+              <div className="summary-card p-5 min-h-[130px] border border-line rounded-card bg-surface shadow-card">
+                <div className="mb-3.5 text-subtle text-xs font-extrabold tracking-[0.08em]">LINKED MDR STAGES</div>
+                <div className="summary-value text-ink text-lg font-bold tracking-[-0.02em]">
+                  {linkedStages} <span className="text-subtle text-[0.9375rem] font-medium">/ 4</span>
                 </div>
                 <p>Qualification through applicable requirements</p>
               </div>
-              <div className="summary-card">
-                <div className="summary-label">DEVICE CLASSIFICATION</div>
-                <div className="summary-value">{classification}</div>
+              <div className="summary-card p-5 min-h-[130px] border border-line rounded-card bg-surface shadow-card">
+                <div className="mb-3.5 text-subtle text-xs font-extrabold tracking-[0.08em]">DEVICE CLASSIFICATION</div>
+                <div className="summary-value text-ink text-lg font-bold tracking-[-0.02em]">{classification}</div>
                 <p>Linked from Classification</p>
               </div>
-              <div className="summary-card">
-                <div className="summary-label">RISK SCENARIOS</div>
-                <div className="summary-value">{risks.length}</div>
+              <div className="summary-card p-5 min-h-[130px] border border-line rounded-card bg-surface shadow-card">
+                <div className="mb-3.5 text-subtle text-xs font-extrabold tracking-[0.08em]">RISK SCENARIOS</div>
+                <div className="summary-value text-ink text-lg font-bold tracking-[-0.02em]">{risks.length}</div>
                 <p>
                   {readiness.missingRegister.length
                     ? `${readiness.missingRegister.length} item(s) require attention`
@@ -423,9 +363,9 @@ export default function RiskManagementPage() {
               </div>
             </section>
 
-            <section className="workspace">
-              <div className="workflow-panel">
-                <div className="panel-header">
+            <section className="workspace grid grid-cols-[minmax(0,1.55fr)_minmax(350px,0.85fr)] gap-4.5 items-start max-[1200px]:grid-cols-1">
+              <div className="border border-line rounded-card bg-surface shadow-card overflow-hidden">
+                <div className="panel-header p-5 flex items-start justify-between [border-bottom:1px_solid_var(--color-line-soft)]">
                   <div>
                     <h2>Risk Management Workspace</h2>
                     <p>
@@ -433,41 +373,41 @@ export default function RiskManagementPage() {
                       manufacturer decisions.
                     </p>
                   </div>
-                  <span className="stage-count">ISO 14971</span>
+                  <span className="px-2 py-[5px] border border-line rounded bg-surface-soft text-muted text-xs font-semibold">ISO 14971</span>
                 </div>
-                <div className="workflow-list">
+                <div className="flex flex-col">
                   <button
-                    className="workflow-item"
+                    className="workflow-item px-[19px] py-[13px] relative w-full grid grid-cols-[36px_minmax(0,1fr)_auto] items-center gap-3 border-0 [border-bottom:1px_solid_var(--color-line-soft)] bg-white text-left [transition:background_0.15s_ease,box-shadow_0.15s_ease] hover:bg-[#fafcfe] max-[850px]:grid-cols-[32px_minmax(0,1fr)]"
                     onClick={() => setActiveTab("plan")}
                   >
-                    <div className="step-circle progress">1</div>
-                    <div className="workflow-content">
-                      <div className="workflow-title">Risk Management Plan</div>
-                      <div className="workflow-description">
+                    <div className="step-circle w-7.5 h-7.5 flex items-center justify-center rounded-full text-xs font-bold progress">1</div>
+                    <div>
+                      <div className="text-ink text-sm font-bold">Risk Management Plan</div>
+                      <div className="mt-1 text-muted text-xs leading-[1.4]">
                         Identify the device, personnel, risk criteria, control
                         verification and lifecycle reviews.
                       </div>
                     </div>
                     <span
-                      className={`status-badge ${planStatus === "approved" ? "completed" : planStatus === "in-review" ? "progress" : "pending"}`}
+                      className={`status-badge px-[7px] py-[5px] min-w-18.5 rounded text-center text-xs font-bold ${planStatus === "approved" ? "completed" : planStatus === "in-review" ? "progress" : "pending"} `}
                     >
                       {planStatus === "in-review" ? "In review" : planStatus}
                     </span>
                   </button>
                   <button
-                    className="workflow-item"
+                    className="workflow-item px-[19px] py-[13px] relative w-full grid grid-cols-[36px_minmax(0,1fr)_auto] items-center gap-3 border-0 [border-bottom:1px_solid_var(--color-line-soft)] bg-white text-left [transition:background_0.15s_ease,box-shadow_0.15s_ease] hover:bg-[#fafcfe] max-[850px]:grid-cols-[32px_minmax(0,1fr)]"
                     onClick={() => setActiveTab("register")}
                   >
-                    <div className="step-circle pending">2</div>
-                    <div className="workflow-content">
-                      <div className="workflow-title">Risk Register</div>
-                      <div className="workflow-description">
+                    <div className="step-circle w-7.5 h-7.5 flex items-center justify-center rounded-full text-xs font-bold pending">2</div>
+                    <div>
+                      <div className="text-ink text-sm font-bold">Risk Register</div>
+                      <div className="mt-1 text-muted text-xs leading-[1.4]">
                         Capture hazards, foreseeable sequences, controls and
                         residual risk assessments.
                       </div>
                     </div>
                     <span
-                      className={`status-badge ${registerStatus === "approved" ? "completed" : registerStatus === "in-review" ? "progress" : "pending"}`}
+                      className={`status-badge px-[7px] py-[5px] min-w-18.5 rounded text-center text-xs font-bold ${registerStatus === "approved" ? "completed" : registerStatus === "in-review" ? "progress" : "pending"} `}
                     >
                       {registerStatus === "in-review"
                         ? "In review"
@@ -475,19 +415,19 @@ export default function RiskManagementPage() {
                     </span>
                   </button>
                   <button
-                    className="workflow-item"
+                    className="workflow-item px-[19px] py-[13px] relative w-full grid grid-cols-[36px_minmax(0,1fr)_auto] items-center gap-3 border-0 [border-bottom:1px_solid_var(--color-line-soft)] bg-white text-left [transition:background_0.15s_ease,box-shadow_0.15s_ease] hover:bg-[#fafcfe] max-[850px]:grid-cols-[32px_minmax(0,1fr)]"
                     onClick={() => setActiveTab("benefit-risk")}
                   >
-                    <div className="step-circle pending">3</div>
-                    <div className="workflow-content">
-                      <div className="workflow-title">Benefit-Risk Analysis</div>
-                      <div className="workflow-description">
+                    <div className="step-circle w-7.5 h-7.5 flex items-center justify-center rounded-full text-xs font-bold pending">3</div>
+                    <div>
+                      <div className="text-ink text-sm font-bold">Benefit-Risk Analysis</div>
+                      <div className="mt-1 text-muted text-xs leading-[1.4]">
                         Compare documented clinical benefits with the
                         manufacturer&apos;s residual risk assessment.
                       </div>
                     </div>
                     <span
-                      className={`status-badge ${benefitRiskAnalysis.conclusion === "acceptable" || benefitRiskAnalysis.conclusion === "benefit-risk-justified" ? "completed" : "pending"}`}
+                      className={`status-badge px-[7px] py-[5px] min-w-18.5 rounded text-center text-xs font-bold ${benefitRiskAnalysis.conclusion === "acceptable" || benefitRiskAnalysis.conclusion === "benefit-risk-justified" ? "completed" : "pending"} `}
                     >
                       {benefitRiskAnalysis.conclusion === "not-assessed"
                         ? "Not assessed"
@@ -495,35 +435,35 @@ export default function RiskManagementPage() {
                     </span>
                   </button>
                   <button
-                    className="workflow-item"
+                    className="workflow-item px-[19px] py-[13px] relative w-full grid grid-cols-[36px_minmax(0,1fr)_auto] items-center gap-3 border-0 [border-bottom:1px_solid_var(--color-line-soft)] bg-white text-left [transition:background_0.15s_ease,box-shadow_0.15s_ease] hover:bg-[#fafcfe] max-[850px]:grid-cols-[32px_minmax(0,1fr)]"
                     onClick={() => setActiveTab("report")}
                   >
-                    <div className="step-circle pending">4</div>
-                    <div className="workflow-content">
-                      <div className="workflow-title">Risk Management Report</div>
-                      <div className="workflow-description">
+                    <div className="step-circle w-7.5 h-7.5 flex items-center justify-center rounded-full text-xs font-bold pending">4</div>
+                    <div>
+                      <div className="text-ink text-sm font-bold">Risk Management Report</div>
+                      <div className="mt-1 text-muted text-xs leading-[1.4]">
                         Review linked project context and print or save a PDF
                         report.
                       </div>
                     </div>
-                    <span className="status-badge pending">Preview</span>
+                    <span className="status-badge px-[7px] py-[5px] min-w-18.5 rounded text-center text-xs font-bold pending">Preview</span>
                   </button>
                 </div>
               </div>
 
-              <aside className="detail-panel">
-                <div className="detail-top">
-                  <span className="step-label">LINKED PROJECT CONTEXT</span>
+              <aside className="border border-line rounded-card bg-surface shadow-card sticky top-6 overflow-hidden max-[1200px]:static">
+                <div className="detail-top p-[21px] [border-bottom:1px_solid_var(--color-line-soft)]">
+                  <span className="inline-block mb-2 text-primary text-xs font-extrabold tracking-widest">LINKED PROJECT CONTEXT</span>
                   <h2>{project?.name || "No project selected"}</h2>
-                  <span className={`status-badge ${stageStatusClass}`}>
+                  <span className={`status-badge px-[7px] py-[5px] min-w-18.5 rounded text-center text-xs font-bold ${stageStatusClass} `}>
                     {stageStatus}
                   </span>
                 </div>
-                <div className="detail-section">
+                <div className="detail-section px-[21px] py-4.5 [border-bottom:1px_solid_var(--color-line-soft)]">
                   <h3>Intended purpose</h3>
                   <p>{purpose}</p>
                 </div>
-                <div className="detail-section">
+                <div className="detail-section px-[21px] py-4.5 [border-bottom:1px_solid_var(--color-line-soft)]">
                   <h3>Classification</h3>
                   <p>
                     {classification}
@@ -533,7 +473,7 @@ export default function RiskManagementPage() {
                       : ""}
                   </p>
                 </div>
-                <div className="detail-section">
+                <div className="detail-section px-[21px] py-4.5 [border-bottom:1px_solid_var(--color-line-soft)]">
                   <h3>Applicable requirements</h3>
                   <p>
                     {applicableRequirements
@@ -544,8 +484,8 @@ export default function RiskManagementPage() {
               </aside>
             </section>
 
-            <section className="workflow-panel risk-readiness-panel">
-              <div className="panel-header">
+            <section className="border border-line rounded-card bg-surface shadow-card overflow-hidden mt-4.5 overflow-hidden">
+              <div className="panel-header p-5 flex items-start justify-between [border-bottom:1px_solid_var(--color-line-soft)]">
                 <div>
                   <h2>Readiness and missing information</h2>
                   <p>
@@ -554,12 +494,12 @@ export default function RiskManagementPage() {
                   </p>
                 </div>
                 <span
-                  className={`status-badge ${readiness.canComplete ? "completed" : "progress"}`}
+                  className={`status-badge px-[7px] py-[5px] min-w-18.5 rounded text-center text-xs font-bold ${readiness.canComplete ? "completed" : "progress"} `}
                 >
                   {readiness.canComplete ? "Ready for review" : "Action required"}
                 </span>
               </div>
-              <div className="risk-readiness-grid">
+              <div className="risk-readiness-grid px-[21px] py-4.5 grid grid-cols-2 gap-6 max-[650px]:grid-cols-1 max-[900px]:grid-cols-1">
                 <div>
                   <h3>Previous-stage context</h3>
                   {readiness.missingPrerequisites.length ? (
@@ -619,8 +559,8 @@ export default function RiskManagementPage() {
               </div>
             </section>
 
-            <section className="workflow-panel risk-notes-panel">
-              <div className="panel-header">
+            <section className="border border-line rounded-card bg-surface shadow-card overflow-hidden mt-4.5">
+              <div className="panel-header p-5 flex items-start justify-between [border-bottom:1px_solid_var(--color-line-soft)]">
                 <div>
                   <h2>Existing Risk Management Summary</h2>
                   <p>
@@ -629,7 +569,7 @@ export default function RiskManagementPage() {
                   </p>
                 </div>
               </div>
-              <div className="risk-notes-content">
+              <div className="risk-notes-content px-[21px] pt-4.5 pb-5">
                 <label htmlFor="risk-summary">Summary / Notes</label>
                 <textarea
                   id="risk-summary"
@@ -645,7 +585,7 @@ export default function RiskManagementPage() {
               </div>
             </section>
 
-            <section className="risk-framework-note">
+            <section className="risk-framework-note px-4.5 py-4 mt-4.5 border border-[#d5e5ee] rounded-lg bg-[#f3f9fc]">
               <strong>Regulatory framework for manufacturer review</strong>
               <p>
                 MDR Article 10(2) and Annex I (including risk management and
@@ -703,7 +643,7 @@ export default function RiskManagementPage() {
             timestamp: riskStage?.timestamp,
           },
         }} />}
-      </main>
+      </MainContent>
     </div>
   );
 }

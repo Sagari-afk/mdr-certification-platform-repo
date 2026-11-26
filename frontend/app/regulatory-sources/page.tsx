@@ -1,7 +1,10 @@
 "use client";
 
+import MainContent from "@/components/MainContent";
+import PageHeader from "@/components/PageHeader";
 import { type FormEvent, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import Sidebar from "@/components/Sidebar";
 import {
   getProject,
   ProjectData,
@@ -291,77 +294,13 @@ export default function RegulatorySourcesPage() {
   };
 
   return (
-    <div className="app-shell">
-      <aside className="sidebar">
-        <div className="brand">
-          <div className="brand-icon">MDR</div>
+    <div className="app-shell w-full min-w-0 min-h-dvh">
+      <Sidebar active="sources" />
+
+      <MainContent className="regulatory-sources-page min-w-0">
+        <PageHeader>
           <div>
-            <div className="brand-name">MDR Navigator</div>
-            <div className="brand-subtitle">Certification Platform</div>
-          </div>
-        </div>
-
-        <nav className="navigation" aria-label="Main navigation">
-          <button className="nav-item" onClick={() => router.push("/")}>
-            <span>▦</span>
-            Dashboard
-          </button>
-          <button className="nav-item" onClick={() => router.push("/project")}>
-            <span>＋</span>
-            Projects
-          </button>
-          <button
-            className="nav-item"
-            onClick={() => router.push("/qualification")}
-          >
-            <span>✓</span>
-            MDR Workflow
-          </button>
-          <button className="nav-item" onClick={() => router.push("/documents")}>
-            <span>▤</span>
-            Documents
-          </button>
-          <button
-            className="nav-item active"
-            aria-current="page"
-            onClick={() => router.push("/regulatory-sources")}
-          >
-            <span>⚖</span>
-            Regulatory Sources
-          </button>
-          <button
-            className="nav-item"
-            onClick={() => router.push("/compliance-log")}
-          >
-            <span>◉</span>
-            Compliance Log
-          </button>
-        </nav>
-
-        <div className="sidebar-bottom">
-          <div className="assistant-card">
-            <div className="assistant-title">MDR AI Assistant</div>
-            <p>
-              Regulatory guidance and compliance assistance for your project.
-            </p>
-            <button onClick={() => router.push("/assistant")}>
-              Open Assistant
-            </button>
-          </div>
-          <div className="profile">
-            <div className="avatar">U</div>
-            <div>
-              <strong>User</strong>
-              <span>Project Manager</span>
-            </div>
-          </div>
-        </div>
-      </aside>
-
-      <main className="main-content regulatory-sources-page">
-        <header className="topbar">
-          <div>
-            <div className="breadcrumb">
+            <div className="mb-[7px] text-subtle text-[0.8125rem] font-medium">
               {project?.name || "No active project"} / Regulatory Sources
             </div>
             <h1>Regulatory Sources</h1>
@@ -376,32 +315,32 @@ export default function RegulatorySourcesPage() {
           >
             Select project
           </button>
-        </header>
+        </PageHeader>
 
-        <div className="regulatory-sources-content">
-          <section className="summary-grid" aria-label="Source review status">
-            <div className="summary-card">
-              <div className="summary-label">ACTIVE PROJECT</div>
-              <div className="summary-value regulatory-project-name">
+        <div className="m-0 w-full pb-[45px]">
+          <section className="summary-grid grid grid-cols-[minmax(220px,1.15fr)_minmax(190px,1fr)_minmax(190px,1fr)_minmax(190px,1fr)] gap-3.5 mb-4.5 max-[1200px]:grid-cols-2 max-[650px]:grid-cols-1" aria-label="Source review status">
+            <div className="summary-card p-5 min-h-[130px] border border-line rounded-card bg-surface shadow-card">
+              <div className="mb-3.5 text-subtle text-xs font-extrabold tracking-[0.08em]">ACTIVE PROJECT</div>
+              <div className="summary-value text-ink text-lg font-bold tracking-[-0.02em] overflow-hidden text-ellipsis whitespace-nowrap">
                 {project?.name || (isLoaded ? "None selected" : "Loading…")}
               </div>
               <p>{project?.manufacturer || "Manufacturer not specified"}</p>
             </div>
-            <div className="summary-card">
-              <div className="summary-label">PROJECT DECISIONS</div>
-              <div className="summary-value">
-                {reviewedCount} <span className="risk-summary-total">/ {records.length}</span>
+            <div className="summary-card p-5 min-h-[130px] border border-line rounded-card bg-surface shadow-card">
+              <div className="mb-3.5 text-subtle text-xs font-extrabold tracking-[0.08em]">PROJECT DECISIONS</div>
+              <div className="summary-value text-ink text-lg font-bold tracking-[-0.02em]">
+                {reviewedCount} <span className="text-subtle text-[0.9375rem] font-medium">/ {records.length}</span>
               </div>
               <p>Decisions saved with a project-specific rationale</p>
             </div>
-            <div className="summary-card">
-              <div className="summary-label">METADATA TO VERIFY</div>
-              <div className="summary-value">{pendingVerificationCount}</div>
+            <div className="summary-card p-5 min-h-[130px] border border-line rounded-card bg-surface shadow-card">
+              <div className="mb-3.5 text-subtle text-xs font-extrabold tracking-[0.08em]">METADATA TO VERIFY</div>
+              <div className="summary-value text-ink text-lg font-bold tracking-[-0.02em]">{pendingVerificationCount}</div>
               <p>Some entries are explicitly marked incomplete</p>
             </div>
-            <div className="summary-card">
-              <div className="summary-label">DEVICE CONTEXT</div>
-              <div className="summary-value regulatory-context-value">
+            <div className="summary-card p-5 min-h-[130px] border border-line rounded-card bg-surface shadow-card">
+              <div className="mb-3.5 text-subtle text-xs font-extrabold tracking-[0.08em]">DEVICE CONTEXT</div>
+              <div className="summary-value text-ink text-lg font-bold tracking-[-0.02em] overflow-hidden text-ellipsis whitespace-nowrap">
                 {project?.classification?.class ||
                   project?.classification?.result?.classification ||
                   "Not assessed"}
@@ -413,7 +352,7 @@ export default function RegulatorySourcesPage() {
             </div>
           </section>
 
-          <div className="regulatory-source-notice" role="note">
+          <div className="regulatory-source-notice px-4 py-3.5 mx-0 my-4 border border-[#d5e5ee] rounded-lg bg-[#f3f9fc] text-[#475569] text-sm leading-[1.55]" role="note">
             <strong>Applicability is not automatic.</strong> Standards are
             generally voluntary; a harmonised reference can support a
             presumption of conformity only for the requirements it covers and
@@ -428,7 +367,7 @@ export default function RegulatorySourcesPage() {
           </div>
 
           {!project && isLoaded && (
-            <div className="regulatory-source-empty" role="status">
+            <div className="px-4 py-3.5 mx-0 my-4 border border-[#d5e5ee] rounded-lg bg-[#f3f9fc] text-[#475569] text-sm leading-[1.55]" role="status">
               No active project is selected. You can review the catalogue, but
               project decisions cannot be saved until you select or create a
               project.
@@ -436,42 +375,42 @@ export default function RegulatorySourcesPage() {
           )}
 
           {message && (
-            <div className="risk-module-message" role="status" aria-live="polite">
+            <div className="px-3.5 py-[11px] mb-[15px] border border-[#cbdceb] rounded-[7px] bg-[#f0f7fc] text-[#174e72] text-sm" role="status" aria-live="polite">
               {message}
             </div>
           )}
 
-          <section className="regulatory-source-list" aria-label="Source catalogue">
+          <section className="grid gap-3.5 mt-4" aria-label="Source catalogue">
             {records.map((record) => {
               const assessment = getAssessment(record.id);
               const isCustom = record.id.startsWith("custom-");
               return (
-                <article className="regulatory-source-card" key={record.id}>
-                  <div className="regulatory-source-heading">
+                <article className="p-5 overflow-hidden border border-line rounded-card bg-surface shadow-card" key={record.id}>
+                  <div className="regulatory-source-heading px-5 py-4.5 flex items-start justify-between gap-4.5 [border-bottom:1px_solid_var(--color-line-soft)] max-[650px]:items-stretch max-[650px]:flex-col">
                     <div>
-                      <div className="regulatory-source-badges">
-                        <span className="regulatory-source-kind">
+                      <div className="flex flex-wrap gap-1.5">
+                        <span className="px-2 py-[3px] inline-flex items-center min-h-[23px] rounded-[12px] text-xs font-bold bg-primary-soft text-primary-dark capitalize">
                           {record.kind}
                         </span>
                         <span
-                          className={`regulatory-source-verification ${record.verification}`}
+                          className={`regulatory-source-verification px-2 py-[3px] inline-flex items-center min-h-[23px] rounded-[12px] text-xs font-bold ${record.verification} `}
                         >
                           {verificationLabel(record)}
                         </span>
                       </div>
                       <h2>{record.title}</h2>
-                      <p className="regulatory-source-reference">
+                      <p className="m-0 text-muted text-[0.8125rem] leading-normal">
                         {record.reference} · {record.edition}
                       </p>
                     </div>
                     <span
-                      className={`regulatory-source-decision ${assessment.decision}`}
+                      className={`regulatory-source-decision px-2 py-[3px] inline-flex items-center min-h-[23px] rounded-[12px] text-xs font-bold flex-[0_0_auto] bg-surface-soft text-muted ${assessment.decision} `}
                     >
                       {decisionLabel(assessment.decision)}
                     </span>
                   </div>
 
-                  <dl className="regulatory-source-metadata">
+                  <dl className="regulatory-source-metadata px-5 py-4.5 m-0 grid grid-cols-2 gap-[15px_20px] max-[650px]:grid-cols-1">
                     <div>
                       <dt>Validity / current status</dt>
                       <dd>{record.validity}</dd>
@@ -481,7 +420,7 @@ export default function RegulatorySourcesPage() {
                       <dd>
                         {record.verifiedAt || "Not verified"}
                         {record.verificationNote && (
-                          <span className="regulatory-source-detail">
+                          <span className="block mt-[5px] text-muted">
                             {record.verificationNote}
                           </span>
                         )}
@@ -491,7 +430,7 @@ export default function RegulatorySourcesPage() {
                       <dt>Harmonisation</dt>
                       <dd>
                         <strong>{harmonisationLabel(record)}</strong>
-                        <span className="regulatory-source-detail">
+                        <span className="block mt-[5px] text-muted">
                           {record.harmonisationDetails}
                         </span>
                       </dd>
@@ -506,7 +445,7 @@ export default function RegulatorySourcesPage() {
                     </div>
                     <div>
                       <dt>Sources</dt>
-                      <dd className="regulatory-source-links">
+                      <dd className="regulatory-source-links flex flex-wrap gap-[7px_12px]">
                         {record.sources.map((source) => (
                           getSafeSourceUrl(source.url) ? (
                             <a
@@ -527,9 +466,9 @@ export default function RegulatorySourcesPage() {
                     </div>
                   </dl>
 
-                  <div className="regulatory-source-assessment">
-                    <div className="regulatory-source-assessment-fields">
-                      <div className="risk-form-field">
+                  <div className="regulatory-source-assessment px-5 py-4 [border-top:1px_solid_var(--color-line-soft)] bg-surface-soft">
+                    <div className="grid grid-cols-[minmax(190px,0.8fr)_minmax(240px,1.3fr)_minmax(220px,1fr)] gap-3.5 max-[900px]:grid-cols-2 max-[650px]:grid-cols-1 max-[1100px]:grid-cols-2">
+                      <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                         <label htmlFor={`decision-${record.id}`}>
                           Manufacturer&apos;s applicability decision
                         </label>
@@ -551,7 +490,7 @@ export default function RegulatorySourcesPage() {
                           <option value="not-applicable">Not applicable</option>
                         </select>
                       </div>
-                      <div className="risk-form-field">
+                      <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                         <label htmlFor={`rationale-${record.id}`}>
                           Reason / regulatory link
                         </label>
@@ -567,7 +506,7 @@ export default function RegulatorySourcesPage() {
                           }
                         />
                       </div>
-                      <div className="risk-form-field">
+                      <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                         <label htmlFor={`evidence-${record.id}`}>
                           Project evidence or document reference
                         </label>
@@ -584,7 +523,7 @@ export default function RegulatorySourcesPage() {
                         />
                       </div>
                     </div>
-                    <div className="regulatory-source-actions">
+                    <div className="regulatory-source-actions flex items-center justify-between gap-3 mt-3 text-muted text-xs max-[650px]:items-stretch max-[650px]:flex-col">
                       <span>
                         {assessment.assessedAt
                           ? `Saved ${new Date(assessment.assessedAt).toLocaleString()}`
@@ -622,15 +561,15 @@ export default function RegulatorySourcesPage() {
             })}
           </section>
 
-          <details className="regulatory-source-add">
+          <details className="regulatory-source-add px-4.5 py-4 mt-4.5 border border-line rounded-[9px] bg-surface shadow-card">
             <summary>Add a project-specific standard or guidance document</summary>
             <p>
               Record the exact source and its metadata. New entries are marked
               user-recorded and are not independently verified by MDR Navigator.
             </p>
             <form onSubmit={addCustomSource}>
-              <div className="risk-form-grid">
-                <div className="risk-form-field">
+              <div className="risk-form-grid p-5 grid grid-cols-2 gap-4.5 max-[650px]:grid-cols-1 max-[900px]:grid-cols-1">
+                <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                   <label htmlFor="custom-kind">Source type</label>
                   <select
                     id="custom-kind"
@@ -647,7 +586,7 @@ export default function RegulatorySourcesPage() {
                     <option value="legislation">Legislation</option>
                   </select>
                 </div>
-                <div className="risk-form-field">
+                <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                   <label htmlFor="custom-title">Title</label>
                   <input
                     id="custom-title"
@@ -656,7 +595,7 @@ export default function RegulatorySourcesPage() {
                     onChange={(event) => setFormField("title", event.target.value)}
                   />
                 </div>
-                <div className="risk-form-field">
+                <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                   <label htmlFor="custom-reference">Number / reference</label>
                   <input
                     id="custom-reference"
@@ -667,7 +606,7 @@ export default function RegulatorySourcesPage() {
                     }
                   />
                 </div>
-                <div className="risk-form-field">
+                <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                   <label htmlFor="custom-edition">Edition / revision</label>
                   <input
                     id="custom-edition"
@@ -676,7 +615,7 @@ export default function RegulatorySourcesPage() {
                     onChange={(event) => setFormField("edition", event.target.value)}
                   />
                 </div>
-                <div className="risk-form-field">
+                <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                   <label htmlFor="custom-validity">
                     Validity or status checked
                   </label>
@@ -689,7 +628,7 @@ export default function RegulatorySourcesPage() {
                     }
                   />
                 </div>
-                <div className="risk-form-field">
+                <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                   <label htmlFor="custom-verified">Verification date</label>
                   <input
                     id="custom-verified"
@@ -701,7 +640,7 @@ export default function RegulatorySourcesPage() {
                   />
                   <small>Leave blank if the current status has not been checked.</small>
                 </div>
-                <div className="risk-form-field">
+                <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                   <label htmlFor="custom-harmonisation">
                     Harmonisation status
                   </label>
@@ -723,7 +662,7 @@ export default function RegulatorySourcesPage() {
                     <option value="not-applicable">Not applicable</option>
                   </select>
                 </div>
-                <div className="risk-form-field">
+                <div className="risk-form-field flex flex-col gap-[7px] min-w-0">
                   <label htmlFor="custom-harmonisation-details">
                     OJ reference or harmonisation note
                   </label>
@@ -735,7 +674,7 @@ export default function RegulatorySourcesPage() {
                     }
                   />
                 </div>
-                <div className="risk-form-field regulatory-source-form-wide">
+                <div className="risk-form-field flex flex-col gap-[7px] min-w-0 col-span-full max-[650px]:col-auto">
                   <label htmlFor="custom-scope">Area / scope of use</label>
                   <textarea
                     id="custom-scope"
@@ -744,7 +683,7 @@ export default function RegulatorySourcesPage() {
                     onChange={(event) => setFormField("scope", event.target.value)}
                   />
                 </div>
-                <div className="risk-form-field regulatory-source-form-wide">
+                <div className="risk-form-field flex flex-col gap-[7px] min-w-0 col-span-full max-[650px]:col-auto">
                   <label htmlFor="custom-applicability">
                     Applicability conditions for this device
                   </label>
@@ -756,7 +695,7 @@ export default function RegulatorySourcesPage() {
                     }
                   />
                 </div>
-                <div className="risk-form-field regulatory-source-form-wide">
+                <div className="risk-form-field flex flex-col gap-[7px] min-w-0 col-span-full max-[650px]:col-auto">
                   <label htmlFor="custom-source-url">Official source URL</label>
                   <input
                     id="custom-source-url"
@@ -770,7 +709,7 @@ export default function RegulatorySourcesPage() {
                   />
                 </div>
               </div>
-              <div className="bottom-actions">
+              <div className="bottom-actions flex justify-end gap-2.5 mt-4.5 flex-wrap items-center max-[650px]:w-full max-[650px]:items-stretch">
                 <button className="primary-button" type="submit" disabled={!project}>
                   Add source to project
                 </button>
@@ -778,7 +717,7 @@ export default function RegulatorySourcesPage() {
             </form>
           </details>
         </div>
-      </main>
+      </MainContent>
     </div>
   );
 }

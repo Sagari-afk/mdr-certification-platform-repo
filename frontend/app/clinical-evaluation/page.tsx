@@ -1,5 +1,6 @@
 "use client";
 
+import PageHeader from "@/components/PageHeader";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -62,9 +63,9 @@ export default function ClinicalEvaluationPage() {
   };
 
   return (
-    <div className="app-shell">
-      <main className="qualification-container">
-        <header className="topbar">
+    <div className="app-shell w-full min-w-0 min-h-dvh">
+      <main className="qualification-container px-0 mx-auto my-0 w-[min(70rem,calc(100%-2*var(--page-gutter)))] pt-10.5 pb-15 max-[650px]:w-[calc(100%-2*var(--page-gutter))] max-[650px]:pt-[25px]">
+        <PageHeader>
           <div>
             <h1>Clinical Evaluation</h1>
           </div>
@@ -76,11 +77,11 @@ export default function ClinicalEvaluationPage() {
             onFinish={finishStage}
             finishDisabled={isCompleted && !isDirty}
           />
-        </header>
+        </PageHeader>
 
-        <div className="page-container">
-          <div className="page-header">
-            <span className="step-label">STEP 06 · CLINICAL EVALUATION</span>
+        <div className="page-container px-0 m-0 w-full min-w-0 pt-0 pb-6">
+          <div className="page-header mb-4">
+            <span className="inline-block mb-2 text-primary text-xs font-extrabold tracking-widest">STEP 06 · CLINICAL EVALUATION</span>
             <h2>Clinical evidence and evaluation</h2>
             <p>
               Summarise the clinical evidence supporting the safety and
@@ -88,8 +89,8 @@ export default function ClinicalEvaluationPage() {
             </p>
           </div>
 
-          <section className="form-card">
-            <div className="form-field">
+          <section className="form-card p-5 border border-line rounded-[11px] bg-white shadow-panel mb-4 max-[650px]:p-4">
+            <div className="form-field mb-3">
               <label htmlFor="clinical-evaluation-notes">
                 Clinical evaluation summary
               </label>

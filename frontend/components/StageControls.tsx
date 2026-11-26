@@ -42,7 +42,7 @@ export default function StageControls({
   };
 
   return (
-    <div className="stage-controls">
+    <div className="stage-controls flex flex-wrap items-center gap-2.5 justify-end max-[900px]:justify-start max-[650px]:w-full max-[650px]:items-stretch">
       {onDashboard && (
         <button className="secondary-button" onClick={onDashboard}>
           Dashboard

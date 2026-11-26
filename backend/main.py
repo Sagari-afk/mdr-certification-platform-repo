@@ -22,11 +22,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Use the service name `postgres` so containers can resolve it via Docker Compose network
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    "postgresql://mdr_user:mdr_password@postgres:5432/mdr_platform",
-)
+DATABASE_URL = os.environ["DATABASE_URL"]
 
 
 @app.get("/")
